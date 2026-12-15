@@ -11,7 +11,8 @@ test("the page is a static GitHub Pages shell wired to dong-ui", () => {
   assert.match(html, /src="dong-ui\/gh-sync\.js"/);
   assert.match(html, /src="js\/app\.js"/);
   assert.match(html, /href="https:\/\/dong-xuyong\.github\.io\/"/);
-  assert.match(html, /class="dong-home-link"/);
+  assert.match(html, /<h1><a class="dx-title-link" href="https:\/\/dong-xuyong\.github\.io\/" aria-label="Back to apps hub">Closet<\/a><\/h1>/);
+  assert.equal(html.includes("dong-home-link"), false);
   assert.match(html, /data-dong-theme-toggle/);
   assert.match(html, /data-view="today"/);
   assert.match(html, /data-view="closet"/);
