@@ -1,7 +1,7 @@
 {
   "app": "closet",
   "version": 1,
-  "updatedAt": "2026-11-27T16:00:46+00:00",
+  "updatedAt": "2026-12-16T19:53:46+00:00",
   "profile": {
     "heightCm": 171,
     "sizes": {
@@ -8992,8 +8992,8 @@
     },
     {
       "id": "wl_md_anthracite_wool_scarf",
-      "name": "[P4 · 40% OFF] Massimo Dutti Fringed Wool-Blend Scarf (Anthracite)",
-      "status": "wishlist",
+      "name": "Massimo Dutti wool blend scarf with fringing (anthracite grey)",
+      "status": "owned",
       "category": "accessory",
       "subCategory": "scarf",
       "layer": "accessory",
@@ -9009,13 +9009,13 @@
       "fit": "regular",
       "care": {
         "brand": "Massimo Dutti",
-        "size": "OS",
+        "size": "01 (one size)",
         "fabric": "wool-blend with fringe",
         "washTempC": 30,
         "washMethod": "gentle",
         "tumbleDry": false,
         "iron": "low",
-        "notes": "Priority 4 (Inditex Black Friday: €35.95 vs €60.00, 40% off). One size. Anthracite wool-blend scarf — you own 0 scarves; this pairs with all 14 coats, especially the black wool overcoat, navy puffer, and forest-green duffle, for cold Guimarães mornings."
+        "notes": "Bought online from Massimo Dutti (order 30166880887, confirmed 27 Nov 2026; e-receipt 2 Dec 2026), ref. 2691/330, colour anthracite grey (01), size 01. 35.95 € list, paid 29.21 € with staff discount and 3.00 € delivery. Collected 16 Dec 2026 (GLS parcel 317423221610). Anthracite wool-blend scarf with fringe; pairs with every coat, especially the black wool overcoat, navy puffer and forest-green duffle, for cold Guimarães mornings."
       },
       "weather": {
         "seasons": [
@@ -9045,21 +9045,21 @@
           "grey"
         ],
         "avoidWith": [],
-        "notes": "Priority 4 (Inditex Black Friday: €35.95 vs €60.00, 40% off). One size. Anthracite wool-blend scarf — you own 0 scarves; this pairs with all 14 coats for cold Guimarães mornings."
+        "notes": "Anthracite wool-blend fringed scarf: pairs with all coats, especially the black wool overcoat, navy puffer and forest-green duffle, for cold Guimarães mornings."
       },
       "image": "images/wl_md_anthracite_wool_scarf.webp",
       "meta": {
         "priceEur": 35.95,
         "productUrl": "https://www.massimodutti.com/pt/cachecol-com-franjas-em-mistura-de-la-l02691330?cS=807",
-        "purchasedAt": null,
+        "purchasedAt": "2026-11-27",
         "lastWornAt": null,
         "wearCount": 0,
         "favorite": true,
         "createdAt": "2026-11-27T02:20:00+00:00",
-        "updatedAt": "2026-11-27T02:20:00+00:00",
+        "updatedAt": "2026-12-16T19:53:46+00:00",
         "addedAt": "2026-11-27T02:20:00+00:00"
       },
-      "updatedAt": "2026-11-27T02:20:00+00:00"
+      "updatedAt": "2026-12-16T19:53:46+00:00"
     },
     {
       "id": "wl_md_navy_wool_cardigan",
@@ -9477,6 +9477,58 @@
         "addedAt": "2026-11-27T02:20:00+00:00"
       },
       "updatedAt": "2026-11-27T02:20:00+00:00"
+    },
+    {
+      "id": "cl_pb_regular_straight_jeans_medblue",
+      "name": "Pull&Bear Regular straight-leg jeans (medium blue)",
+      "status": "owned",
+      "category": "bottom",
+      "subCategory": "jeans",
+      "layer": null,
+      "colors": {
+        "primary": "blue",
+        "secondary": [],
+        "tone": "cool",
+        "pattern": "solid"
+      },
+      "formality": "casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Pull&Bear",
+        "size": "38",
+        "fabric": null,
+        "washTempC": null,
+        "washMethod": null,
+        "tumbleDry": null,
+        "iron": null,
+        "notes": "Ref. 0/7660/917, colour 427 (Medium blue). Pull&Bear online order 20320950819 (invoice 27 Nov 2026, 17.99 €, was 29.99 €, paid by GiftCard); collected 9 Dec 2026 at Pull&Bear Espaço Guimarães."
+      },
+      "weather": {
+        "seasons": [],
+        "tempMinC": null,
+        "tempMaxC": null,
+        "rainOk": false,
+        "windOk": false
+      },
+      "occasions": [],
+      "pairing": {
+        "pairsWellWith": [],
+        "avoidWith": [],
+        "notes": ""
+      },
+      "image": "https://static.pullandbear.net/assets/public/d064/0d8f/4194426f9f88/48ad68789df4/07660917427-C/07660917427-C.jpg?ts=1789995811186",
+      "meta": {
+        "priceEur": 17.99,
+        "productUrl": "https://www.pullandbear.com/PT/regular-straightleg-jeans-l07660517?pelement=761740419",
+        "purchasedAt": "2026-12-09",
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": false,
+        "createdAt": "2026-12-09T13:43:03+00:00",
+        "updatedAt": "2026-12-09T13:43:03+00:00",
+        "addedAt": "2026-12-09T13:43:03+00:00"
+      },
+      "updatedAt": "2026-12-09T13:43:03+00:00"
     }
   ],
   "outfits": [
