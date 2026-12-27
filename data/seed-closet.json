@@ -1,7 +1,7 @@
 {
   "app": "closet",
   "version": 1,
-  "updatedAt": "2026-12-27T14:38:57+00:00",
+  "updatedAt": "2026-12-27T14:43:14+00:00",
   "profile": {
     "heightCm": 171,
     "sizes": {
@@ -11314,6 +11314,70 @@
         "addedAt": "2026-12-27T14:38:57+00:00"
       },
       "updatedAt": "2026-12-27T14:38:57+00:00"
+    },
+    {
+      "id": "wl_zara_green_braided_sweater",
+      "name": "[50% OFF] Aaron Levine x Zara Braided-Texture Sweater (Green)",
+      "status": "wishlist",
+      "category": "top",
+      "subCategory": "sweater",
+      "layer": "mid",
+      "colors": {
+        "primary": "green",
+        "secondary": [],
+        "tone": "cool",
+        "pattern": "cable"
+      },
+      "formality": "casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Zara",
+        "size": "M",
+        "fabric": "76% cotton, 24% polyamide",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €19.99, was €39.95 (50% off). Size M. A bright green braided-texture crewneck, a new knit colour next to your navy, charcoal and brown knits."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter"
+        ],
+        "tempMinC": 2,
+        "tempMaxC": 16,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "date"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "beige",
+          "ecru",
+          "grey",
+          "brown"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €19.99, was €39.95 (50% off). Size M. A bright green braided-texture crewneck, a new knit colour next to your navy, charcoal and brown knits."
+      },
+      "image": "images/wl_zara_green_braided_sweater.webp",
+      "meta": {
+        "priceEur": 19.99,
+        "productUrl": "https://www.zara.com/pt/pt/sweater-com-estrutura-trancada-aaron-levine-x-zara-p05755302.html?v1=545485515",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:43:14+00:00",
+        "updatedAt": "2026-12-27T14:43:14+00:00",
+        "addedAt": "2026-12-27T14:43:14+00:00"
+      },
+      "updatedAt": "2026-12-27T14:43:14+00:00"
     }
   ],
   "outfits": [
