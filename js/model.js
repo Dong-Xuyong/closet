@@ -112,18 +112,27 @@ export function normalizeItem(item) {
       avoidWith: Array.isArray(item.pairing?.avoidWith) ? item.pairing.avoidWith : [],
     },
     image,
-    meta: {
-      priceEur: null,
-      productUrl: null,
-      purchasedAt: null,
-      lastWornAt: null,
-      wearCount: 0,
-      favorite: false,
-      createdAt: null,
-      updatedAt: null,
-      ...(item.meta || {}),
-    },
+    meta: normalizeMeta(item.meta),
   };
+}
+
+function normalizeMeta(meta) {
+  const src = meta && typeof meta === "object" ? meta : {};
+  const next = {
+    priceEur: null,
+    productUrl: null,
+    purchasedAt: null,
+    lastWornAt: null,
+    wearCount: 0,
+    favorite: false,
+    createdAt: null,
+    updatedAt: null,
+    ...src,
+  };
+  if (Object.prototype.hasOwnProperty.call(src, "wishlistDecision")) {
+    next.wishlistDecision = src.wishlistDecision;
+  }
+  return next;
 }
 
 function normalizeWear(entry, index) {
@@ -307,6 +316,98 @@ export function toggleFavorite(state, id, now = lisbonTimestamp()) {
       ? { ...item, meta: { ...item.meta, favorite: !item.meta?.favorite, updatedAt: now } }
       : item
   ));
+  next.updatedAt = now;
+  return next;
+}
+
+function firstText(...values) {
+  for (const value of values) {
+    if (value == null) continue;
+    const text = String(value).trim();
+    if (text) return text;
+  }
+  return "";
+}
+
+function stampItem(item, now) {
+  const next = {
+    ...item,
+    meta: {
+      ...(item.meta || {}),
+      updatedAt: now,
+    },
+  };
+  if (Object.prototype.hasOwnProperty.call(item, "updatedAt")) next.updatedAt = now;
+  return next;
+}
+
+/** Absent and null both mean the wishlist piece has not been reviewed yet. */
+export function wishlistDecisionOf(item) {
+  const value = item?.meta?.wishlistDecision;
+  if (value == null || value === "") return null;
+  return value;
+}
+
+export function isUnreviewedWishlist(item) {
+  return !!item && item.status === "wishlist" && wishlistDecisionOf(item) == null;
+}
+
+export function reviewDeck(items) {
+  return (Array.isArray(items) ? items : []).filter(isUnreviewedWishlist);
+}
+
+export function reviewCardFields(item) {
+  const price = item?.meta?.priceEur;
+  const productUrl = /^https?:\/\//i.test(item?.meta?.productUrl || "") ? String(item.meta.productUrl) : "";
+  return {
+    image: item?.image || null,
+    name: item?.name || "",
+    brand: firstText(item?.care?.brand, item?.brand),
+    size: firstText(item?.care?.size, item?.size),
+    priceEur: price == null || price === "" ? null : price,
+    reason: firstText(item?.care?.notes),
+    productUrl,
+  };
+}
+
+function decideWishlist(state, id, decision, status, now) {
+  const next = clone(state);
+  next.items = (next.items || []).map((item) => {
+    if (item.id !== id) return item;
+    const stamped = stampItem(item, now);
+    stamped.status = status;
+    stamped.meta = {
+      ...stamped.meta,
+      wishlistDecision: decision,
+      favorite: item.meta?.favorite,
+    };
+    return stamped;
+  });
+  next.updatedAt = now;
+  return next;
+}
+
+export function acceptWishlistItem(state, id, now = lisbonTimestamp()) {
+  return decideWishlist(state, id, "accepted", "wishlist", now);
+}
+
+export function rejectWishlistItem(state, id, now = lisbonTimestamp()) {
+  return decideWishlist(state, id, "rejected", "archived", now);
+}
+
+export function undoWishlistDecision(state, id, previousStatus, now = lisbonTimestamp()) {
+  const next = clone(state);
+  next.items = (next.items || []).map((item) => {
+    if (item.id !== id) return item;
+    const stamped = stampItem(item, now);
+    stamped.status = previousStatus || item.status || "wishlist";
+    stamped.meta = {
+      ...stamped.meta,
+      wishlistDecision: null,
+      favorite: item.meta?.favorite,
+    };
+    return stamped;
+  });
   next.updatedAt = now;
   return next;
 }

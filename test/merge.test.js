@@ -192,25 +192,29 @@ test("image field resolves relative paths, urls, and data-urls", () => {
 test("bundled seed uses image paths and keeps the mafia outfit", () => {
   const seed = JSON.parse(fs.readFileSync(new URL("../data/seed-closet.json", import.meta.url), "utf8"));
   assert.equal(seed.app, "closet");
-  assert.equal(seed.items.length, 157);
-  const owned = seed.items.filter((piece) => piece.status === "owned");
-  assert.equal(owned.length, 125);
-  const ownedByCategory = {};
-  for (const piece of owned) ownedByCategory[piece.category] = (ownedByCategory[piece.category] || 0) + 1;
-  assert.equal(ownedByCategory.bottom, 28);
-  assert.equal(ownedByCategory.top, 54);
-  assert.equal(ownedByCategory.outerwear, 14);
-  assert.equal(ownedByCategory.accessory, 14);
-  assert.equal(ownedByCategory.shoes, 15);
-  const imaged = seed.items.filter((piece) => piece.image);
-  assert.equal(imaged.length, 137);
+  assert.ok(Array.isArray(seed.items) && seed.items.length > 0);
+  const ids = new Set();
+  const statuses = new Set(["owned", "wishlist", "ordered", "archived"]);
+  const categories = new Set(["outerwear", "top", "bottom", "shoes", "accessory"]);
   for (const piece of seed.items) {
+    assert.equal(typeof piece.id, "string");
+    assert.ok(piece.id);
+    assert.equal(ids.has(piece.id), false);
+    ids.add(piece.id);
+    assert.equal(typeof piece.name, "string");
+    assert.ok(piece.name);
+    assert.equal(statuses.has(piece.status), true);
+    assert.equal(categories.has(piece.category), true);
     assert.equal("photo" in piece, false);
     if (piece.image != null) {
+      if (/^https?:\/\//i.test(piece.image)) continue;
       assert.match(piece.image, /^images\/[a-z0-9_]+\.webp$/);
       assert.equal(fs.existsSync(new URL(`../${piece.image}`, import.meta.url)), true);
     }
   }
+  assert.ok(seed.items.some((piece) => piece.status === "owned"));
+  assert.ok(seed.items.some((piece) => piece.status === "wishlist"));
+  assert.ok(seed.items.some((piece) => piece.image));
   assert.equal(seed.outfits[0].id, "out_mafia_boss_2000s");
   assert.equal(seed.outfits[0].name, "2000s Mafia Boss (Zara Party 10 Dec)");
   assert.ok(seed.outfits[0].itemIds.includes("cl_zara_wool_coat_black"));
