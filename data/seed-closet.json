@@ -1,7 +1,7 @@
 {
   "app": "closet",
   "version": 1,
-  "updatedAt": "2026-12-16T19:53:46+00:00",
+  "updatedAt": "2026-12-27T14:01:13+00:00",
   "profile": {
     "heightCm": 171,
     "sizes": {
@@ -9529,6 +9529,551 @@
         "addedAt": "2026-12-09T13:43:03+00:00"
       },
       "updatedAt": "2026-12-09T13:43:03+00:00"
+    },
+    {
+      "id": "wl_zara_navy_wool_cardigan",
+      "name": "[33% OFF] Zara Wool-Blend Cardigan with Pockets (Navy)",
+      "status": "wishlist",
+      "category": "top",
+      "subCategory": "cardigan",
+      "layer": "mid",
+      "colors": {
+        "primary": "navy",
+        "secondary": [],
+        "tone": "neutral",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Zara",
+        "size": "M",
+        "fabric": "71% wool, 29% polyamide",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €39.99, was €59.95 (33% off). Size M. You own no cardigan; layers over shirts for work and interviews."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 2,
+        "tempMaxC": 18,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "work",
+        "date",
+        "everyday",
+        "interview"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "white",
+          "light-blue",
+          "ecru",
+          "grey",
+          "beige",
+          "brown",
+          "navy"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €39.99, was €59.95 (33% off). Size M. You own no cardigan; layers over shirts for work and interviews."
+      },
+      "image": "images/wl_zara_navy_wool_cardigan.webp",
+      "meta": {
+        "priceEur": 39.99,
+        "productUrl": "https://www.zara.com/pt/pt/cardigan-de-mistura-de-la-com-bolsos-p02142321.html",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:01:13+00:00",
+        "updatedAt": "2026-12-27T14:01:13+00:00",
+        "addedAt": "2026-12-27T14:01:13+00:00"
+      },
+      "updatedAt": "2026-12-27T14:01:13+00:00"
+    },
+    {
+      "id": "wl_pb_brown_chelsea_boots",
+      "name": "[36% OFF] Pull&Bear Leather Chelsea Boots (Brown)",
+      "status": "wishlist",
+      "category": "shoes",
+      "subCategory": null,
+      "layer": null,
+      "colors": {
+        "primary": "brown",
+        "secondary": [],
+        "tone": "earth",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Pull&Bear",
+        "size": "EU 42",
+        "fabric": "leather",
+        "washTempC": 30,
+        "washMethod": "wipe",
+        "tumbleDry": false,
+        "iron": "none",
+        "notes": "Sale €35.99, was €55.99 (36% off). Size EU 42. Brown footwear is your one shoe gap, and leather boots suit winter."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 0,
+        "tempMaxC": 18,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "work",
+        "date",
+        "smart-casual"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "black",
+          "charcoal",
+          "beige",
+          "brown",
+          "cream"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €35.99, was €55.99 (36% off). Size EU 42. Brown footwear is your one shoe gap, and leather boots suit winter."
+      },
+      "image": "images/wl_pb_brown_chelsea_boots.webp",
+      "meta": {
+        "priceEur": 35.99,
+        "productUrl": "https://www.pullandbear.com/pt/botas-chelsea-de-pele-l12018840?cS=100&pelement=760089386",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:01:13+00:00",
+        "updatedAt": "2026-12-27T14:01:13+00:00",
+        "addedAt": "2026-12-27T14:01:13+00:00"
+      },
+      "updatedAt": "2026-12-27T14:01:13+00:00"
+    },
+    {
+      "id": "wl_zara_brown_wool_overshirt",
+      "name": "[33% OFF] Zara Textured Wool-Blend Overshirt (Dark Brown)",
+      "status": "wishlist",
+      "category": "outerwear",
+      "subCategory": "shacket",
+      "layer": "outer",
+      "colors": {
+        "primary": "brown",
+        "secondary": [],
+        "tone": "earth",
+        "pattern": "textured"
+      },
+      "formality": "smart-casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Zara",
+        "size": "M",
+        "fabric": "66% polyester, 31% wool, 3% other fibres",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €39.99, was €59.95 (33% off). Size M. A dark winter overshirt to layer over knits and tees."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 2,
+        "tempMaxC": 16,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "work",
+        "date",
+        "casual"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "cream",
+          "beige",
+          "black",
+          "grey",
+          "white"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €39.99, was €59.95 (33% off). Size M. A dark winter overshirt to layer over knits and tees."
+      },
+      "image": "images/wl_zara_brown_wool_overshirt.webp",
+      "meta": {
+        "priceEur": 39.99,
+        "productUrl": "https://www.zara.com/pt/pt/sobrecamisa-estrutura-com-la-p07380623.html",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:01:13+00:00",
+        "updatedAt": "2026-12-27T14:01:13+00:00",
+        "addedAt": "2026-12-27T14:01:13+00:00"
+      },
+      "updatedAt": "2026-12-27T14:01:13+00:00"
+    },
+    {
+      "id": "wl_zara_khaki_wool_vneck",
+      "name": "[50% OFF] Zara 100% Wool V-Neck Sweater (Khaki)",
+      "status": "wishlist",
+      "category": "top",
+      "subCategory": "sweater",
+      "layer": "mid",
+      "colors": {
+        "primary": "khaki",
+        "secondary": [],
+        "tone": "earth",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "relaxed",
+      "care": {
+        "brand": "Zara",
+        "size": "M",
+        "fabric": "100% wool",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €19.99, was €39.95 (50% off). Size M. Adds a new colour to a mostly navy and black knit collection."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 2,
+        "tempMaxC": 18,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "work",
+        "date",
+        "casual"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "cream",
+          "beige",
+          "brown",
+          "white",
+          "charcoal"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €19.99, was €39.95 (50% off). Size M. Adds a new colour to a mostly navy and black knit collection."
+      },
+      "image": "images/wl_zara_khaki_wool_vneck.webp",
+      "meta": {
+        "priceEur": 19.99,
+        "productUrl": "https://www.zara.com/pt/pt/sweater-100-la-decote-em-bico-p05755357.html",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:01:13+00:00",
+        "updatedAt": "2026-12-27T14:01:13+00:00",
+        "addedAt": "2026-12-27T14:01:13+00:00"
+      },
+      "updatedAt": "2026-12-27T14:01:13+00:00"
+    },
+    {
+      "id": "wl_zara_brown_regular_trousers",
+      "name": "[42% OFF] Zara Regular-Fit Trousers (Mink Brown)",
+      "status": "wishlist",
+      "category": "bottom",
+      "subCategory": "trousers",
+      "layer": "bottom",
+      "colors": {
+        "primary": "brown",
+        "secondary": [],
+        "tone": "earth",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Zara",
+        "size": "EU 38",
+        "fabric": "66% polyester, 32% viscose, 2% elastane",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €22.99, was €39.95 (42% off). Size EU 38. A smooth brown trouser alongside your brown corduroy."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 0,
+        "tempMaxC": 22,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "work",
+        "date",
+        "everyday",
+        "smart-casual"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "cream",
+          "beige",
+          "white",
+          "brown",
+          "black"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €22.99, was €39.95 (42% off). Size EU 38. A smooth brown trouser alongside your brown corduroy."
+      },
+      "image": "images/wl_zara_brown_regular_trousers.webp",
+      "meta": {
+        "priceEur": 22.99,
+        "productUrl": "https://www.zara.com/pt/pt/calcas-regular-fit-p06447198.html",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:01:13+00:00",
+        "updatedAt": "2026-12-27T14:01:13+00:00",
+        "addedAt": "2026-12-27T14:01:13+00:00"
+      },
+      "updatedAt": "2026-12-27T14:01:13+00:00"
+    },
+    {
+      "id": "wl_bershka_stone_zip_hoodie",
+      "name": "[38% OFF] Bershka Zip-Up Hoodie (Stone)",
+      "status": "wishlist",
+      "category": "top",
+      "subCategory": "hoodie",
+      "layer": "mid",
+      "colors": {
+        "primary": "beige",
+        "secondary": [],
+        "tone": "earth",
+        "pattern": "solid"
+      },
+      "formality": "casual",
+      "fit": "relaxed",
+      "care": {
+        "brand": "Bershka",
+        "size": "M",
+        "fabric": "70% cotton, 30% polyester",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €15.99, was €25.99 (38% off). Size M. A plain light zip hoodie; your hoodies are all dark pullovers."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 4,
+        "tempMaxC": 18,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "casual",
+        "weekend",
+        "streetwear"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "black",
+          "beige",
+          "brown",
+          "white",
+          "grey"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €15.99, was €25.99 (38% off). Size M. A plain light zip hoodie; your hoodies are all dark pullovers."
+      },
+      "image": "images/wl_bershka_stone_zip_hoodie.webp",
+      "meta": {
+        "priceEur": 15.99,
+        "productUrl": "https://www.bershka.com/pt/sweatshirt-com-capuz-e-fecho-de-correr-c0p233411012.html?colorId=806",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:01:13+00:00",
+        "updatedAt": "2026-12-27T14:01:13+00:00",
+        "addedAt": "2026-12-27T14:01:13+00:00"
+      },
+      "updatedAt": "2026-12-27T14:01:13+00:00"
+    },
+    {
+      "id": "wl_zara_brown_leather_belt",
+      "name": "[31% OFF] Zara Leather Dress Belt (Brown)",
+      "status": "wishlist",
+      "category": "accessory",
+      "subCategory": "belt",
+      "layer": "accessory",
+      "colors": {
+        "primary": "brown",
+        "secondary": [],
+        "tone": "earth",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Zara",
+        "size": "S / 85",
+        "fabric": "100% cowhide",
+        "washTempC": 30,
+        "washMethod": "wipe",
+        "tumbleDry": false,
+        "iron": "none",
+        "notes": "Sale €17.99, was €25.95 (31% off). Size S / 85. A brown belt to go with jeans, chinos and brown shoes."
+      },
+      "weather": {
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ],
+        "tempMinC": 0,
+        "tempMaxC": 30,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "work",
+        "date",
+        "interview"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "brown",
+          "beige",
+          "cream",
+          "black",
+          "blue"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €17.99, was €25.95 (31% off). Size S / 85. A brown belt to go with jeans, chinos and brown shoes."
+      },
+      "image": "images/wl_zara_brown_leather_belt.webp",
+      "meta": {
+        "priceEur": 17.99,
+        "productUrl": "https://www.zara.com/pt/pt/cinto-de-pele-de-vestir-p02823410.html",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:01:13+00:00",
+        "updatedAt": "2026-12-27T14:01:13+00:00",
+        "addedAt": "2026-12-27T14:01:13+00:00"
+      },
+      "updatedAt": "2026-12-27T14:01:13+00:00"
+    },
+    {
+      "id": "wl_lefties_chocolate_halfzip",
+      "name": "[38% OFF] Lefties High-Neck Half-Zip Sweatshirt (Chocolate Brown)",
+      "status": "wishlist",
+      "category": "top",
+      "subCategory": "half-zip",
+      "layer": "mid",
+      "colors": {
+        "primary": "brown",
+        "secondary": [],
+        "tone": "earth",
+        "pattern": "solid"
+      },
+      "formality": "casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Lefties",
+        "size": "M",
+        "fabric": "fleece",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €9.99, was €15.99 (38% off). Size M. A cheap, warm casual layer in a colour your half-zips don't have."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 2,
+        "tempMaxC": 16,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "casual",
+        "weekend"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "cream",
+          "beige",
+          "black",
+          "brown",
+          "white"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €9.99, was €15.99 (38% off). Size M. A cheap, warm casual layer in a colour your half-zips don't have."
+      },
+      "image": "images/wl_lefties_chocolate_halfzip.webp",
+      "meta": {
+        "priceEur": 9.99,
+        "productUrl": "https://www.lefties.com/pt/homem/saldos/suaeter-gola-alta-z%C3%ADper-c1030459959p747859052.html?colorId=717&parentId=759450258",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:01:13+00:00",
+        "updatedAt": "2026-12-27T14:01:13+00:00",
+        "addedAt": "2026-12-27T14:01:13+00:00"
+      },
+      "updatedAt": "2026-12-27T14:01:13+00:00"
     }
   ],
   "outfits": [
