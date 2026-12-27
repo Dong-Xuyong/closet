@@ -1,7 +1,7 @@
 {
   "app": "closet",
   "version": 1,
-  "updatedAt": "2026-12-27T14:01:13+00:00",
+  "updatedAt": "2026-12-27T14:28:11+00:00",
   "profile": {
     "heightCm": 171,
     "sizes": {
@@ -10074,6 +10074,1050 @@
         "addedAt": "2026-12-27T14:01:13+00:00"
       },
       "updatedAt": "2026-12-27T14:01:13+00:00"
+    },
+    {
+      "id": "wl_zara_mink_textured_sweater",
+      "name": "[33% OFF] Zara Textured Wool-Blend Sweater (Mink)",
+      "status": "wishlist",
+      "category": "top",
+      "subCategory": "sweater",
+      "layer": "mid",
+      "colors": {
+        "primary": "taupe",
+        "secondary": [],
+        "tone": "neutral",
+        "pattern": "textured"
+      },
+      "formality": "smart-casual",
+      "fit": "relaxed",
+      "care": {
+        "brand": "Zara",
+        "size": "M",
+        "fabric": "53% acrylic, 27% polyester, 20% wool",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €19.99, was €29.95 (33% off). Size M. A light mink-taupe textured crewneck, a softer neutral than your charcoal and navy knits."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter"
+        ],
+        "tempMinC": 2,
+        "tempMaxC": 16,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "work",
+        "date"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "ecru",
+          "brown",
+          "grey",
+          "beige"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €19.99, was €29.95 (33% off). Size M. A light mink-taupe textured crewneck, a softer neutral than your charcoal and navy knits."
+      },
+      "image": "images/wl_zara_mink_textured_sweater.webp",
+      "meta": {
+        "priceEur": 19.99,
+        "productUrl": "https://www.zara.com/pt/pt/sweater-de-textura-com-la-p03166340.html?v1=576186784",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_zara_sand_alpaca_sweater",
+      "name": "[33% OFF] Zara Regular-Fit Alpaca-Blend Sweater (Sand)",
+      "status": "wishlist",
+      "category": "top",
+      "subCategory": "sweater",
+      "layer": "mid",
+      "colors": {
+        "primary": "beige",
+        "secondary": [],
+        "tone": "neutral",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Zara",
+        "size": "M",
+        "fabric": "75% alpaca, 25% polyamide",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €39.99, was €59.95 (33% off). Size M. A sand alpaca crewneck with a regular fit, warmer and lighter than the camel crewneck you own."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter"
+        ],
+        "tempMinC": 0,
+        "tempMaxC": 14,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "work",
+        "date"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "brown",
+          "charcoal",
+          "ecru",
+          "olive"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €39.99, was €59.95 (33% off). Size M. A sand alpaca crewneck with a regular fit, warmer and lighter than the camel crewneck you own."
+      },
+      "image": "images/wl_zara_sand_alpaca_sweater.webp",
+      "meta": {
+        "priceEur": 39.99,
+        "productUrl": "https://www.zara.com/pt/pt/sweater-regular-fit-mistura-alpaca-p02129305.html?v1=576273300",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_zara_navy_wool_polo",
+      "name": "[28% OFF] Zara 100% Wool Knit Polo (Navy)",
+      "status": "wishlist",
+      "category": "top",
+      "subCategory": "polo",
+      "layer": "mid",
+      "colors": {
+        "primary": "navy",
+        "secondary": [],
+        "tone": "neutral",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Zara",
+        "size": "M",
+        "fabric": "100% wool",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €35.99, was €49.95 (28% off). Size M. A long-sleeve wool knit polo, smarter than your short-sleeve polos and easy under a jacket."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 2,
+        "tempMaxC": 16,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "work",
+        "date",
+        "everyday",
+        "interview"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "beige",
+          "ecru",
+          "grey",
+          "brown",
+          "navy"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €35.99, was €49.95 (28% off). Size M. A long-sleeve wool knit polo, smarter than your short-sleeve polos and easy under a jacket."
+      },
+      "image": "images/wl_zara_navy_wool_polo.webp",
+      "meta": {
+        "priceEur": 35.99,
+        "productUrl": "https://www.zara.com/pt/pt/polo-de-malha-100-la-p04696320.html?v1=548571536",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_zara_ecru_cable_vneck",
+      "name": "[54% OFF] Zara Cable-Knit V-Neck Sweater (Ecru)",
+      "status": "wishlist",
+      "category": "top",
+      "subCategory": "sweater",
+      "layer": "mid",
+      "colors": {
+        "primary": "ecru",
+        "secondary": [],
+        "tone": "neutral",
+        "pattern": "cable"
+      },
+      "formality": "smart-casual",
+      "fit": "relaxed",
+      "care": {
+        "brand": "Zara",
+        "size": "M",
+        "fabric": "49% cotton, 44% wool, 7% linen",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €22.99, was €49.95 (54% off). Size M. An ecru cable V-neck, a new texture next to your plain crewnecks."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter"
+        ],
+        "tempMinC": 2,
+        "tempMaxC": 16,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "date",
+        "work"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "brown",
+          "charcoal",
+          "olive",
+          "beige"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €22.99, was €49.95 (54% off). Size M. An ecru cable V-neck, a new texture next to your plain crewnecks."
+      },
+      "image": "images/wl_zara_ecru_cable_vneck.webp",
+      "meta": {
+        "priceEur": 22.99,
+        "productUrl": "https://www.zara.com/pt/pt/camisola-de-estrutura-trancada-p09598328.html?v1=561140570",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_zara_brown_herringbone_jacket",
+      "name": "[49% OFF] Zara Herringbone Wool-Blend Jacket (Brown)",
+      "status": "wishlist",
+      "category": "outerwear",
+      "subCategory": "jacket",
+      "layer": "outer",
+      "colors": {
+        "primary": "brown",
+        "secondary": [],
+        "tone": "neutral",
+        "pattern": "herringbone"
+      },
+      "formality": "smart-casual",
+      "fit": "relaxed",
+      "care": {
+        "brand": "Zara",
+        "size": "M",
+        "fabric": "67% polyester, 31% wool, 2% acrylic",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €35.99, was €69.95 (49% off). Size M. A dark brown herringbone jacket with lapels, sharper than your corduroy and barn jackets."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter"
+        ],
+        "tempMinC": 0,
+        "tempMaxC": 14,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "work",
+        "date"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "ecru",
+          "grey",
+          "beige",
+          "black"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €35.99, was €69.95 (49% off). Size M. A dark brown herringbone jacket with lapels, sharper than your corduroy and barn jackets."
+      },
+      "image": "images/wl_zara_brown_herringbone_jacket.webp",
+      "meta": {
+        "priceEur": 35.99,
+        "productUrl": "https://www.zara.com/pt/pt/casaco-com-la-espiga-p04302408.html?v1=569314069",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_zara_navy_cotton_shirt",
+      "name": "[33% OFF] Zara Regular-Fit Cotton Shirt (Navy)",
+      "status": "wishlist",
+      "category": "top",
+      "subCategory": "shirt",
+      "layer": "base",
+      "colors": {
+        "primary": "navy",
+        "secondary": [],
+        "tone": "neutral",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Zara",
+        "size": "M",
+        "fabric": "100% cotton",
+        "washTempC": 30,
+        "washMethod": "machine",
+        "tumbleDry": false,
+        "iron": "medium",
+        "notes": "Sale €19.99, was €29.95 (33% off). Size M. A plain navy cotton shirt, cleaner than your navy micro-print shirt for work and interviews."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 5,
+        "tempMaxC": 20,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "work",
+        "interview",
+        "everyday",
+        "date"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "beige",
+          "ecru",
+          "grey",
+          "brown",
+          "navy"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €19.99, was €29.95 (33% off). Size M. A plain navy cotton shirt, cleaner than your navy micro-print shirt for work and interviews."
+      },
+      "image": "images/wl_zara_navy_cotton_shirt.webp",
+      "meta": {
+        "priceEur": 19.99,
+        "productUrl": "https://www.zara.com/pt/pt/camisa-regular-fit-100-algodao-p01957455.html?v1=595363194",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_zara_brown_corduroy_check_shirt",
+      "name": "[50% OFF] Zara Washed Corduroy Check Shirt (Brown)",
+      "status": "wishlist",
+      "category": "top",
+      "subCategory": "shirt",
+      "layer": "mid",
+      "colors": {
+        "primary": "brown",
+        "secondary": [],
+        "tone": "warm",
+        "pattern": "check"
+      },
+      "formality": "casual",
+      "fit": "relaxed",
+      "care": {
+        "brand": "Zara",
+        "size": "M",
+        "fabric": "100% cotton corduroy",
+        "washTempC": 30,
+        "washMethod": "machine",
+        "tumbleDry": false,
+        "iron": "medium",
+        "notes": "Sale €19.99, was €39.95 (50% off). Size M. A brown washed corduroy check shirt that can be worn open over a tee in winter."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter"
+        ],
+        "tempMinC": 4,
+        "tempMaxC": 16,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "date"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "ecru",
+          "beige",
+          "grey",
+          "brown"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €19.99, was €39.95 (50% off). Size M. A brown washed corduroy check shirt that can be worn open over a tee in winter."
+      },
+      "image": "images/wl_zara_brown_corduroy_check_shirt.webp",
+      "meta": {
+        "priceEur": 19.99,
+        "productUrl": "https://www.zara.com/pt/pt/camisa-de-bombazina-xadrez-lavada-p03715810.html?v1=564507922",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_zara_green_check_shirt",
+      "name": "[50% OFF] Zara Relaxed Checked Cotton Shirt (Mid Green)",
+      "status": "wishlist",
+      "category": "top",
+      "subCategory": "shirt",
+      "layer": "base",
+      "colors": {
+        "primary": "green",
+        "secondary": [],
+        "tone": "cool",
+        "pattern": "check"
+      },
+      "formality": "casual",
+      "fit": "relaxed",
+      "care": {
+        "brand": "Zara",
+        "size": "M",
+        "fabric": "100% cotton",
+        "washTempC": 30,
+        "washMethod": "machine",
+        "tumbleDry": false,
+        "iron": "medium",
+        "notes": "Sale €19.99, was €39.95 (50% off). Size M. A mid-green checked shirt, a new colour among your shirts."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 6,
+        "tempMaxC": 18,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "date"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "beige",
+          "ecru",
+          "brown",
+          "grey"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €19.99, was €39.95 (50% off). Size M. A mid-green checked shirt, a new colour among your shirts."
+      },
+      "image": "images/wl_zara_green_check_shirt.webp",
+      "meta": {
+        "priceEur": 19.99,
+        "productUrl": "https://www.zara.com/pt/pt/camisa-relaxed-fit-em-algodao-p01195304.html?v1=574569927",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_zara_chocolate_leather_loafers",
+      "name": "[28% OFF] Zara Casual Leather Loafers (Chocolate)",
+      "status": "wishlist",
+      "category": "shoes",
+      "subCategory": "loafers",
+      "layer": null,
+      "colors": {
+        "primary": "brown",
+        "secondary": [],
+        "tone": "warm",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Zara",
+        "size": "EU 42",
+        "fabric": "100% cowhide",
+        "washTempC": 30,
+        "washMethod": "wipe",
+        "tumbleDry": false,
+        "iron": "none",
+        "notes": "Sale €35.99, was €49.95 (28% off). Size EU 42. Chocolate leather loafers, a smarter brown shoe than boots for work and dates."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 2,
+        "tempMaxC": 18,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "work",
+        "date",
+        "everyday"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "beige",
+          "ecru",
+          "grey",
+          "brown"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €35.99, was €49.95 (28% off). Size EU 42. Chocolate leather loafers, a smarter brown shoe than boots for work and dates."
+      },
+      "image": "images/wl_zara_chocolate_leather_loafers.webp",
+      "meta": {
+        "priceEur": 35.99,
+        "productUrl": "https://www.zara.com/pt/pt/mocassim-de-pele-casual-p12613720.html?v1=565048631",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_zara_vanilla_wool_cashmere_scarf",
+      "name": "[35% OFF] Zara Wool-Cashmere Knit Scarf (Vanilla)",
+      "status": "wishlist",
+      "category": "accessory",
+      "subCategory": "scarf",
+      "layer": null,
+      "colors": {
+        "primary": "ecru",
+        "secondary": [],
+        "tone": "neutral",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Zara",
+        "size": "One size",
+        "fabric": "70% wool, 30% cashmere",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "none",
+        "notes": "Sale €25.99, was €39.95 (35% off). Size One size. A vanilla wool-cashmere scarf, lighter than the charcoal fringed scarf you own."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter"
+        ],
+        "tempMinC": -2,
+        "tempMaxC": 12,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "work",
+        "date"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "charcoal",
+          "brown",
+          "black",
+          "beige"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €25.99, was €39.95 (35% off). Size One size. A vanilla wool-cashmere scarf, lighter than the charcoal fringed scarf you own."
+      },
+      "image": "images/wl_zara_vanilla_wool_cashmere_scarf.webp",
+      "meta": {
+        "priceEur": 25.99,
+        "productUrl": "https://www.zara.com/pt/pt/cachecol-de-malha-la-e-cashmere-p05755342.html?v1=553966036",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_zara_taupe_fringed_scarf",
+      "name": "[31% OFF] Zara Brushed Fringed Scarf (Brown/Taupe)",
+      "status": "wishlist",
+      "category": "accessory",
+      "subCategory": "scarf",
+      "layer": null,
+      "colors": {
+        "primary": "taupe",
+        "secondary": [],
+        "tone": "warm",
+        "pattern": "solid"
+      },
+      "formality": "casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Zara",
+        "size": "One size",
+        "fabric": "52% acrylic, 19% wool, 19% polyamide, 10% alpaca",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "none",
+        "notes": "Sale €17.99, was €25.95 (31% off). Size One size. A brown-taupe brushed scarf, warmer in colour than your anthracite scarf."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter"
+        ],
+        "tempMinC": -2,
+        "tempMaxC": 12,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "date"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "brown",
+          "beige",
+          "ecru",
+          "grey"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €17.99, was €25.95 (31% off). Size One size. A brown-taupe brushed scarf, warmer in colour than your anthracite scarf."
+      },
+      "image": "images/wl_zara_taupe_fringed_scarf.webp",
+      "meta": {
+        "priceEur": 17.99,
+        "productUrl": "https://www.zara.com/pt/pt/cachecol-escovado-com-franjas-p03921322.html?v1=584085609",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_md_brown_cable_cardigan",
+      "name": "[49% OFF] Massimo Dutti Cable Wool-Blend Cardigan (Brown)",
+      "status": "wishlist",
+      "category": "top",
+      "subCategory": "cardigan",
+      "layer": "mid",
+      "colors": {
+        "primary": "brown",
+        "secondary": [],
+        "tone": "warm",
+        "pattern": "cable"
+      },
+      "formality": "smart-casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Massimo Dutti",
+        "size": "M",
+        "fabric": "wool blend",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €45.95, was €89.95 (49% off). Size M. A brown cable cardigan with a mock neck, different from the navy cardigans already on the wishlist."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter"
+        ],
+        "tempMinC": 2,
+        "tempMaxC": 16,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "work",
+        "date",
+        "everyday"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "ecru",
+          "beige",
+          "grey",
+          "brown"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €45.95, was €89.95 (49% off). Size M. A brown cable cardigan with a mock neck, different from the navy cardigans already on the wishlist."
+      },
+      "image": "images/wl_md_brown_cable_cardigan.webp",
+      "meta": {
+        "priceEur": 45.95,
+        "productUrl": "https://www.massimodutti.com/pt/cardiga-de-malha-entrancada-com-mistura-de-la-l01499238?pelement=64764159",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_md_grey_green_wool_jacket",
+      "name": "[56% OFF] Massimo Dutti Structured 100% Wool Jacket (Grey-Green)",
+      "status": "wishlist",
+      "category": "outerwear",
+      "subCategory": "jacket",
+      "layer": "outer",
+      "colors": {
+        "primary": "grey-green",
+        "secondary": [],
+        "tone": "cool",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Massimo Dutti",
+        "size": "M",
+        "fabric": "100% wool",
+        "washTempC": 30,
+        "washMethod": "dry clean",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €69.95, was €159.00 (56% off). Size M. A grey-green wool zip jacket, a new outerwear colour for smart-casual winter."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter"
+        ],
+        "tempMinC": 0,
+        "tempMaxC": 14,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "work",
+        "date",
+        "everyday"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "ecru",
+          "beige",
+          "grey",
+          "brown"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €69.95, was €159.00 (56% off). Size M. A grey-green wool zip jacket, a new outerwear colour for smart-casual winter."
+      },
+      "image": "images/wl_md_grey_green_wool_jacket.webp",
+      "meta": {
+        "priceEur": 69.95,
+        "productUrl": "https://www.massimodutti.com/pt/blusao-estruturado-em-100-de-la-l02616382?pelement=62681555",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_md_navy_wool_pleated_trousers",
+      "name": "[44% OFF] Massimo Dutti Relaxed Pleated Wool Trousers (Navy)",
+      "status": "wishlist",
+      "category": "bottom",
+      "subCategory": "trousers",
+      "layer": null,
+      "colors": {
+        "primary": "navy",
+        "secondary": [],
+        "tone": "neutral",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "relaxed",
+      "care": {
+        "brand": "Massimo Dutti",
+        "size": "EU 38",
+        "fabric": "100% wool",
+        "washTempC": 30,
+        "washMethod": "dry clean",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €49.95, was €89.95 (44% off). Size EU 38. Relaxed navy wool trousers with pleats, softer and warmer than your tailored navy trousers."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter"
+        ],
+        "tempMinC": 0,
+        "tempMaxC": 16,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "work",
+        "date",
+        "everyday"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "ecru",
+          "beige",
+          "grey",
+          "brown",
+          "navy"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €49.95, was €89.95 (44% off). Size EU 38. Relaxed navy wool trousers with pleats, softer and warmer than your tailored navy trousers."
+      },
+      "image": "images/wl_md_navy_wool_pleated_trousers.webp",
+      "meta": {
+        "priceEur": 49.95,
+        "productUrl": "https://www.massimodutti.com/pt/calcas-relaxed-fit-com-pincas-100-de-la-l00172008?pelement=69699860",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_md_brown_suede_sneakers",
+      "name": "[50% OFF] Massimo Dutti Soft Suede-Look Leather Sneakers (Brown)",
+      "status": "wishlist",
+      "category": "shoes",
+      "subCategory": "sneakers",
+      "layer": null,
+      "colors": {
+        "primary": "brown",
+        "secondary": [],
+        "tone": "warm",
+        "pattern": "solid"
+      },
+      "formality": "casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Massimo Dutti",
+        "size": "EU 42",
+        "fabric": "cowhide suede",
+        "washTempC": 30,
+        "washMethod": "wipe",
+        "tumbleDry": false,
+        "iron": "none",
+        "notes": "Sale €39.95, was €79.95 (50% off). Size EU 42. Brown suede sneakers for casual winter days, alongside the brown Chelsea boots on the wishlist."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 2,
+        "tempMaxC": 18,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "date"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "beige",
+          "ecru",
+          "grey",
+          "brown"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €39.95, was €79.95 (50% off). Size EU 42. Brown suede sneakers for casual winter days, alongside the brown Chelsea boots on the wishlist."
+      },
+      "image": "images/wl_md_brown_suede_sneakers.webp",
+      "meta": {
+        "priceEur": 39.95,
+        "productUrl": "https://www.massimodutti.com/pt/sapatilhas-em-pele-soft-croute-l12108850?pelement=61729477",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_bershka_black_poplin_shirt",
+      "name": "[47% OFF] Bershka Poplin Long-Sleeve Shirt (Black)",
+      "status": "wishlist",
+      "category": "top",
+      "subCategory": "shirt",
+      "layer": "base",
+      "colors": {
+        "primary": "black",
+        "secondary": [],
+        "tone": "neutral",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "regular",
+      "care": {
+        "brand": "Bershka",
+        "size": "M",
+        "fabric": "poplin",
+        "washTempC": 30,
+        "washMethod": "machine",
+        "tumbleDry": false,
+        "iron": "medium",
+        "notes": "Sale €15.99, was €29.99 (47% off). Size M. A black long-sleeve poplin shirt, a clean dark shirt you do not own."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 5,
+        "tempMaxC": 20,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "work",
+        "everyday",
+        "night out"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "grey",
+          "beige",
+          "navy",
+          "black",
+          "ecru"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €15.99, was €29.99 (47% off). Size M. A black long-sleeve poplin shirt, a clean dark shirt you do not own."
+      },
+      "image": "images/wl_bershka_black_poplin_shirt.webp",
+      "meta": {
+        "priceEur": 15.99,
+        "productUrl": "https://www.bershka.com/pt/camisa-manga-comprida-popelina-c0p238329758.html?colorId=800",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:28:11+00:00",
+        "updatedAt": "2026-12-27T14:28:11+00:00",
+        "addedAt": "2026-12-27T14:28:11+00:00"
+      },
+      "updatedAt": "2026-12-27T14:28:11+00:00"
     }
   ],
   "outfits": [
