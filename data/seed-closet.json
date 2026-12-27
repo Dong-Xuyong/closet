@@ -1,7 +1,7 @@
 {
   "app": "closet",
   "version": 1,
-  "updatedAt": "2026-12-27T14:28:11+00:00",
+  "updatedAt": "2026-12-27T14:38:57+00:00",
   "profile": {
     "heightCm": 171,
     "sizes": {
@@ -10207,13 +10207,13 @@
     },
     {
       "id": "wl_zara_navy_wool_polo",
-      "name": "[28% OFF] Zara 100% Wool Knit Polo (Navy)",
+      "name": "[28% OFF] Zara 100% Wool Knit Polo (Blue)",
       "status": "wishlist",
       "category": "top",
       "subCategory": "polo",
       "layer": "mid",
       "colors": {
-        "primary": "navy",
+        "primary": "blue",
         "secondary": [],
         "tone": "neutral",
         "pattern": "solid"
@@ -11118,6 +11118,202 @@
         "addedAt": "2026-12-27T14:28:11+00:00"
       },
       "updatedAt": "2026-12-27T14:28:11+00:00"
+    },
+    {
+      "id": "wl_zara_dark_brown_pleated_chinos",
+      "name": "[42% OFF] Zara Relaxed Pleated Chinos (Dark Brown)",
+      "status": "wishlist",
+      "category": "bottom",
+      "subCategory": "chinos",
+      "layer": null,
+      "colors": {
+        "primary": "brown",
+        "secondary": [],
+        "tone": "warm",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "relaxed",
+      "care": {
+        "brand": "Zara",
+        "size": "M",
+        "fabric": "100% cotton",
+        "washTempC": 30,
+        "washMethod": "machine",
+        "tumbleDry": false,
+        "iron": "medium",
+        "notes": "Sale €22.99, was €39.95 (42% off). Size M. Dark brown relaxed pleated chinos with an elastic waist, darker and softer than the grey-looking mink trousers already on the wishlist."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 2,
+        "tempMaxC": 18,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "work",
+        "date"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "ecru",
+          "beige",
+          "grey",
+          "brown"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €22.99, was €39.95 (42% off). Size M. Dark brown relaxed pleated chinos with an elastic waist, darker and softer than the grey-looking mink trousers already on the wishlist."
+      },
+      "image": "images/wl_zara_dark_brown_pleated_chinos.webp",
+      "meta": {
+        "priceEur": 22.99,
+        "productUrl": "https://www.zara.com/pt/pt/calcas-chino-relax-fit-com-pregas-p01934152.html?v1=565094591",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:38:57+00:00",
+        "updatedAt": "2026-12-27T14:38:57+00:00",
+        "addedAt": "2026-12-27T14:38:57+00:00"
+      },
+      "updatedAt": "2026-12-27T14:38:57+00:00"
+    },
+    {
+      "id": "wl_zara_black_waxed_padded_blouson",
+      "name": "[49% OFF] Zara Waxed-Look Padded Blouson (Black)",
+      "status": "wishlist",
+      "category": "outerwear",
+      "subCategory": "jacket",
+      "layer": "outer",
+      "colors": {
+        "primary": "black",
+        "secondary": [],
+        "tone": "neutral",
+        "pattern": "solid"
+      },
+      "formality": "casual",
+      "fit": "relaxed",
+      "care": {
+        "brand": "Zara",
+        "size": "M",
+        "fabric": "100% cotton shell, polyester filling",
+        "washTempC": 30,
+        "washMethod": "gentle",
+        "tumbleDry": false,
+        "iron": "low",
+        "notes": "Sale €45.99, was €89.95 (49% off). Size M. A black waxed-look padded blouson with a detachable hood, a smarter winter jacket than the fleece hooded jackets you own."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter"
+        ],
+        "tempMinC": -2,
+        "tempMaxC": 12,
+        "rainOk": true,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "date"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "grey",
+          "beige",
+          "navy",
+          "black",
+          "ecru"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €45.99, was €89.95 (49% off). Size M. A black waxed-look padded blouson with a detachable hood, a smarter winter jacket than the fleece hooded jackets you own."
+      },
+      "image": "images/wl_zara_black_waxed_padded_blouson.webp",
+      "meta": {
+        "priceEur": 45.99,
+        "productUrl": "https://www.zara.com/pt/pt/blusao-acolchoado-efeito-encerado-p08281003.html?v1=587999372",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:38:57+00:00",
+        "updatedAt": "2026-12-27T14:38:57+00:00",
+        "addedAt": "2026-12-27T14:38:57+00:00"
+      },
+      "updatedAt": "2026-12-27T14:38:57+00:00"
+    },
+    {
+      "id": "wl_zara_light_khaki_pleated_chinos",
+      "name": "[42% OFF] Zara Pleated Chinos (Light Khaki)",
+      "status": "wishlist",
+      "category": "bottom",
+      "subCategory": "chinos",
+      "layer": null,
+      "colors": {
+        "primary": "khaki",
+        "secondary": [],
+        "tone": "warm",
+        "pattern": "solid"
+      },
+      "formality": "smart-casual",
+      "fit": "relaxed",
+      "care": {
+        "brand": "Zara",
+        "size": "EU 38",
+        "fabric": "100% cotton",
+        "washTempC": 30,
+        "washMethod": "machine",
+        "tumbleDry": false,
+        "iron": "medium",
+        "notes": "Sale €22.99, was €39.95 (42% off). Size EU 38. Light khaki pleated chinos, a warmer khaki than your pale beige chinos and darker than the cream pair."
+      },
+      "weather": {
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ],
+        "tempMinC": 4,
+        "tempMaxC": 20,
+        "rainOk": false,
+        "windOk": true
+      },
+      "occasions": [
+        "everyday",
+        "work",
+        "date"
+      ],
+      "pairing": {
+        "pairsWellWith": [
+          "navy",
+          "brown",
+          "ecru",
+          "white",
+          "olive"
+        ],
+        "avoidWith": [],
+        "notes": "Sale €22.99, was €39.95 (42% off). Size EU 38. Light khaki pleated chinos, a warmer khaki than your pale beige chinos and darker than the cream pair."
+      },
+      "image": "images/wl_zara_light_khaki_pleated_chinos.webp",
+      "meta": {
+        "priceEur": 22.99,
+        "productUrl": "https://www.zara.com/pt/pt/calcas-chino-regular-fit-com-pregas-p04302303.html?v1=550346726",
+        "purchasedAt": null,
+        "lastWornAt": null,
+        "wearCount": 0,
+        "favorite": true,
+        "createdAt": "2026-12-27T14:38:57+00:00",
+        "updatedAt": "2026-12-27T14:38:57+00:00",
+        "addedAt": "2026-12-27T14:38:57+00:00"
+      },
+      "updatedAt": "2026-12-27T14:38:57+00:00"
     }
   ],
   "outfits": [
