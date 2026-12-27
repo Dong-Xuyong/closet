@@ -9,15 +9,19 @@ test("the page is a static GitHub Pages shell wired to dong-ui", () => {
   assert.match(html, /href="dong-ui\/theme\.css"/);
   assert.match(html, /src="dong-ui\/theme\.js"/);
   assert.match(html, /src="dong-ui\/gh-sync\.js"/);
-  assert.match(html, /src="js\/app\.js"/);
+  assert.match(html, /src="js\/app\.js\?v=5"/);
+  assert.match(html, /href="styles\.css\?v=5"/);
   assert.match(html, /href="https:\/\/dong-xuyong\.github\.io\/"/);
   assert.match(html, /<h1><a class="dx-title-link" href="https:\/\/dong-xuyong\.github\.io\/" aria-label="Back to apps hub">Closet<\/a><\/h1>/);
   assert.equal(html.includes("dong-home-link"), false);
-  assert.match(html, /data-dong-theme-toggle/);
+  assert.equal(html.includes("data-dong-theme-toggle"), false);
   assert.match(html, /data-view="today"/);
   assert.match(html, /data-view="closet"/);
   assert.match(html, /data-view="history"/);
   assert.equal(html.includes("photo.thumb"), false);
+  const app = fs.readFileSync(new URL("../js/app.js", import.meta.url), "utf8");
+  assert.match(app, /href="#review"/);
+  assert.match(app, /Review \$\{count\} suggestions/);
 });
 
 test("app modules parse", () => {

@@ -3,6 +3,7 @@ import { forecastFromMeteo } from "./weather.js";
 import { mergeCloset } from "./merge.js";
 import { SEED_URL, autoLoadCloset, mergeSeedIntoCache, readGithubToken } from "./startup.js";
 import {
+  acceptWishlistItem,
   archiveItem,
   blankItem,
   lisbonToday,
@@ -11,9 +12,13 @@ import {
   newItemId,
   normalizeCloset,
   rateWear,
+  rejectWishlistItem,
+  reviewCardFields,
+  reviewDeck,
   saveOutfit,
   setStatus,
   toggleFavorite,
+  undoWishlistDecision,
   upsertItem,
 } from "./model.js";
 import {
@@ -72,6 +77,7 @@ const ui = {
   editItem: null,
   imageOverride: undefined,
   swapSlot: null,
+  reviewUndo: [],
 };
 
 function esc(value) {
@@ -308,10 +314,22 @@ function chipRow(label, key, options) {
   return `<div class="chips" role="group" aria-label="${esc(label)}">${options.map(([value, text]) => `<button type="button" class="chip" data-action="filter" data-key="${esc(key)}" data-value="${esc(value)}" aria-pressed="${current === value ? "true" : "false"}">${esc(text)}</button>`).join("")}</div>`;
 }
 
+function pendingReviewCount() {
+  return reviewDeck(state?.items || []).length;
+}
+
+function reviewEntryHtml() {
+  const count = pendingReviewCount();
+  if (!count && ui.filters.status !== "wishlist") return "";
+  const label = count === 1 ? "Review 1 suggestion" : `Review ${count} suggestions`;
+  return `<a class="review-entry" href="#review" data-action="open-review">${esc(label)}</a>`;
+}
+
 function closetHtml() {
   const items = filteredItems();
   const counts = STATUSES.map((status) => [status, state.items.filter((item) => item.status === status).length]);
   return `<section class="view" id="view-closet">
+    ${reviewEntryHtml()}
     <div class="toolbar">
       <input class="search" id="search" type="search" placeholder="Search name, brand, color" value="${esc(ui.filters.q)}" aria-label="Search wardrobe" />
       <button type="button" class="ui-btn" data-action="open-new">Add</button>
@@ -368,8 +386,57 @@ function historyCard(entry) {
   </article>`;
 }
 
+function formatPrice(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return String(value);
+  return Number.isInteger(number) ? `€${number}` : `€${number.toFixed(2)}`;
+}
+
+function reviewCardHtml(item, remaining) {
+  const fields = reviewCardFields(item);
+  const facts = [];
+  if (fields.brand) facts.push(`<span class="pill">${esc(fields.brand)}</span>`);
+  if (fields.size) facts.push(`<span class="pill">Size ${esc(fields.size)}</span>`);
+  if (fields.priceEur != null) facts.push(`<span class="pill">${esc(formatPrice(fields.priceEur))}</span>`);
+  return `<article class="review-card ui-card" data-id="${esc(item.id)}" tabindex="0">
+    <span class="swipe-stamp swipe-stamp--keep" aria-hidden="true">Keep</span>
+    <span class="swipe-stamp swipe-stamp--drop" aria-hidden="true">Drop</span>
+    <p class="review-count">${remaining} left</p>
+    ${frameHtml(item, fields.name)}
+    <h2 class="review-name">${esc(fields.name)}</h2>
+    ${facts.length ? `<div class="tags">${facts.join("")}</div>` : ""}
+    ${fields.reason ? `<p class="review-reason">${esc(fields.reason)}</p>` : ""}
+    ${fields.productUrl ? `<p class="review-link"><a class="link" href="${esc(fields.productUrl)}" target="_blank" rel="noopener noreferrer">Product page</a></p>` : ""}
+  </article>`;
+}
+
+function reviewHtml() {
+  const deck = reviewDeck(state.items);
+  const undoDisabled = ui.reviewUndo.length ? "" : " disabled";
+  const body = deck.length
+    ? `${reviewCardHtml(deck[0], deck.length)}
+      <p class="gesture-hint">Swipe right to keep · left to drop</p>`
+    : `<div class="empty review-empty"><h2>You're all caught up</h2><p class="muted">No wishlist suggestions are waiting. New pieces from another writer will appear here automatically.</p></div>`;
+  return `<section class="view view-review" id="view-review">
+    <div class="review-head">
+      <div>
+        <p class="eyebrow">Wishlist</p>
+        <h2>Review suggestions</h2>
+      </div>
+      <a class="text-btn review-back" href="#closet" data-action="close-review">Wishlist</a>
+    </div>
+    <div class="review-deck" id="review-deck">${body}</div>
+    <div class="review-actions">
+      <button type="button" class="ui-btn ui-btn-ghost review-reject" data-action="review-reject"${deck.length ? "" : " disabled"}>Reject</button>
+      <button type="button" class="ui-btn ui-btn-ghost review-undo" data-action="review-undo"${undoDisabled}>Undo</button>
+      <button type="button" class="ui-btn review-accept" data-action="review-accept"${deck.length ? "" : " disabled"}>Accept</button>
+    </div>
+  </section>`;
+}
+
 function viewHtml() {
   if (!state) return `<section class="view"><p>Loading wardrobe…</p></section>`;
+  if (ui.view === "review") return reviewHtml();
   if (ui.view === "closet") return closetHtml();
   if (ui.view === "history") return historyHtml();
   return todayHtml();
@@ -566,8 +633,10 @@ function render() {
   if (app) app.innerHTML = viewHtml();
   if (sheets) sheets.innerHTML = sheetHtml();
   document.querySelectorAll(".tabbar button").forEach((button) => {
-    button.setAttribute("aria-current", button.dataset.view === ui.view ? "page" : "false");
+    const current = ui.view === "review" ? "closet" : ui.view;
+    button.setAttribute("aria-current", button.dataset.view === current ? "page" : "false");
   });
+  document.body.classList.toggle("review-open", ui.view === "review");
   const city = document.getElementById("city-label");
   if (city && state?.profile?.city) city.textContent = state.profile.city;
 }
@@ -626,7 +695,7 @@ function applyRemote(remote) {
   state = normalizeCloset(mergeCloset(null, state || remote, remote));
   persist();
   recompute();
-  if (!ui.sheet) render();
+  if (!ui.sheet || ui.view === "review") render();
 }
 
 function scheduleSync() {
@@ -807,6 +876,48 @@ function openEdit(item) {
   render();
 }
 
+function currentReviewItem() {
+  return reviewDeck(state?.items || [])[0] || null;
+}
+
+function setReviewHash(on) {
+  const next = on ? "#review" : "";
+  if ((location.hash || "") === next) return;
+  if (on) location.hash = "review";
+  else history.replaceState(null, "", `${location.pathname}${location.search}`);
+}
+
+function openReview() {
+  ui.view = "review";
+  ui.sheet = null;
+  ui.filters.status = "wishlist";
+  setReviewHash(true);
+  render();
+}
+
+function closeReview() {
+  ui.view = "closet";
+  ui.sheet = null;
+  ui.filters.status = "wishlist";
+  setReviewHash(false);
+  render();
+}
+
+function decideReview(kind) {
+  const item = currentReviewItem();
+  if (!item) return;
+  ui.reviewUndo.push({ id: item.id, status: item.status });
+  const now = lisbonTimestamp();
+  const next = kind === "accept" ? acceptWishlistItem(state, item.id, now) : rejectWishlistItem(state, item.id, now);
+  commit(next, kind === "accept" ? "Kept on the wishlist" : "Archived");
+}
+
+function undoReview() {
+  const previous = ui.reviewUndo.pop();
+  if (!previous) return;
+  commit(undoWishlistDecision(state, previous.id, previous.status, lisbonTimestamp()), "Back in the deck");
+}
+
 function onClick(event) {
   const button = event.target.closest("[data-action]");
   if (!button) return;
@@ -815,7 +926,30 @@ function onClick(event) {
   if (action === "view") {
     ui.view = button.dataset.view;
     ui.sheet = null;
+    if (ui.view !== "review") setReviewHash(false);
     render();
+    return;
+  }
+  if (action === "open-review") {
+    event.preventDefault();
+    openReview();
+    return;
+  }
+  if (action === "close-review") {
+    event.preventDefault();
+    closeReview();
+    return;
+  }
+  if (action === "review-accept") {
+    decideReview("accept");
+    return;
+  }
+  if (action === "review-reject") {
+    decideReview("reject");
+    return;
+  }
+  if (action === "review-undo") {
+    undoReview();
     return;
   }
   if (action === "occasion") {
@@ -1094,20 +1228,121 @@ async function boot() {
     toast("Couldn't load the starter wardrobe.");
   }
   restoreWeather();
+  if (location.hash === "#review") {
+    ui.view = "review";
+    ui.filters.status = "wishlist";
+  }
   recompute();
   render();
   if (!ui.weather.manual) loadWeather();
   startQuietSync();
 }
 
+const SWIPE_PX = 72;
+let reviewDrag = null;
+
+function reviewCardFromEvent(event) {
+  return event.target.closest?.(".review-card") || null;
+}
+
+function onReviewPointerDown(event) {
+  if (ui.view !== "review" || ui.sheet) return;
+  if (event.button != null && event.button !== 0) return;
+  const card = reviewCardFromEvent(event);
+  if (!card) return;
+  if (event.target.closest("a, button, input, textarea, select, label")) return;
+  reviewDrag = {
+    card,
+    x: event.clientX,
+    y: event.clientY,
+    dx: 0,
+    dy: 0,
+    mode: null,
+    pointerId: event.pointerId,
+  };
+}
+
+function onReviewPointerMove(event) {
+  if (!reviewDrag) return;
+  const dx = event.clientX - reviewDrag.x;
+  const dy = event.clientY - reviewDrag.y;
+  reviewDrag.dx = dx;
+  reviewDrag.dy = dy;
+  if (!reviewDrag.mode) {
+    if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
+    if (Math.abs(dx) > Math.abs(dy) * 1.1) reviewDrag.mode = "swipe";
+    else {
+      reviewDrag.mode = "scroll";
+      return;
+    }
+    try {
+      reviewDrag.card.setPointerCapture?.(reviewDrag.pointerId);
+    } catch {
+      /* keep tracking without capture */
+    }
+  }
+  if (reviewDrag.mode !== "swipe") return;
+  reviewDrag.card.classList.toggle("is-keep", dx > 0);
+  reviewDrag.card.classList.toggle("is-drop", dx < 0);
+  if (event.cancelable) event.preventDefault();
+  const x = Math.max(-150, Math.min(150, dx));
+  const rot = Math.max(-11, Math.min(11, x / 14));
+  reviewDrag.card.style.transition = "none";
+  reviewDrag.card.style.transform = `translate3d(${x}px,0,0) rotate(${rot}deg)`;
+}
+
+function onReviewPointerUp(commitSwipe) {
+  if (!reviewDrag) return;
+  const { card, dx, dy, mode } = reviewDrag;
+  reviewDrag = null;
+  card.classList.remove("is-keep", "is-drop");
+  if (mode !== "swipe") {
+    card.style.transform = "";
+    return;
+  }
+  const accept = commitSwipe && dx > SWIPE_PX && Math.abs(dx) > Math.abs(dy);
+  const reject = commitSwipe && dx < -SWIPE_PX && Math.abs(dx) > Math.abs(dy);
+  if (!accept && !reject) {
+    card.style.transition = "transform 0.16s ease";
+    card.style.transform = "";
+    return;
+  }
+  decideReview(accept ? "accept" : "reject");
+}
+
+function onHashChange() {
+  if (location.hash === "#review") {
+    if (ui.view !== "review") openReview();
+    return;
+  }
+  if (ui.view === "review") closeReview();
+}
+
 document.addEventListener("click", onClick);
 document.addEventListener("input", onInput);
 document.addEventListener("change", onChange);
 document.addEventListener("submit", onSubmit);
+document.addEventListener("pointerdown", onReviewPointerDown);
+document.addEventListener("pointermove", onReviewPointerMove, { passive: false });
+document.addEventListener("pointerup", () => onReviewPointerUp(true));
+document.addEventListener("pointercancel", () => onReviewPointerUp(false));
+window.addEventListener("hashchange", onHashChange);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && ui.sheet) {
     ui.sheet = null;
     render();
+    return;
+  }
+  if (ui.view !== "review" || ui.sheet) return;
+  if (event.target.closest?.("input, select, textarea")) return;
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    decideReview("reject");
+  } else if (event.key === "ArrowRight") {
+    event.preventDefault();
+    decideReview("accept");
+  } else if (event.key === "z" || event.key === "Z") {
+    undoReview();
   }
 });
 window.addEventListener("error", (event) => {
