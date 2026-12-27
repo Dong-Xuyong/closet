@@ -798,6 +798,12 @@ body.sheet-open {
   border-radius: 16px;
 }
 
+.review-card img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+}
+
 .review-count,
 .review-name,
 .review-card .tags,
@@ -841,6 +847,17 @@ body.sheet-open {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  color: hsl(var(--foreground));
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.review-link .link:visited,
+.review-link .link:hover,
+.review-link .link:focus-visible {
+  color: hsl(var(--foreground));
 }
 
 .swipe-stamp {

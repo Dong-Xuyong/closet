@@ -7,7 +7,7 @@
  * dong-gh-sync token then loads progress-sync/closet.json in the background.
  */
 
-import { mergeCloset } from "./merge.js";
+import { mergeCloset } from "./merge.js?v=6";
 
 export const SEED_URL = "data/seed-closet.json";
 

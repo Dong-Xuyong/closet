@@ -1,7 +1,7 @@
-import { compatiblePieces, scoreOutfit, suggestOutfits, swapPiece } from "./engine.js";
-import { forecastFromMeteo } from "./weather.js";
-import { mergeCloset } from "./merge.js";
-import { SEED_URL, autoLoadCloset, mergeSeedIntoCache, readGithubToken } from "./startup.js";
+import { compatiblePieces, scoreOutfit, suggestOutfits, swapPiece } from "./engine.js?v=6";
+import { forecastFromMeteo } from "./weather.js?v=6";
+import { mergeCloset } from "./merge.js?v=6";
+import { SEED_URL, autoLoadCloset, mergeSeedIntoCache, readGithubToken } from "./startup.js?v=6";
 import {
   acceptWishlistItem,
   archiveItem,
@@ -20,7 +20,7 @@ import {
   toggleFavorite,
   undoWishlistDecision,
   upsertItem,
-} from "./model.js";
+} from "./model.js?v=6";
 import {
   CATEGORIES,
   COLORS,
@@ -37,7 +37,7 @@ import {
   colorHex,
   imageSrc,
   labelize,
-} from "./vocab.js";
+} from "./vocab.js?v=6";
 
 globalThis.ClosetMerge = { mergeCloset };
 
@@ -79,6 +79,10 @@ const ui = {
   swapSlot: null,
   reviewUndo: [],
 };
+
+const SWIPE_PX = 72;
+let reviewDrag = null;
+let reviewRenderQueued = false;
 
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -199,7 +203,7 @@ function frameHtml(item, alt) {
   const src = imageSrc(item?.image);
   if (!item) return `<div class="frame"><div class="ph"><span class="ph-label">Missing</span></div></div>`;
   if (!src) return `<div class="frame"><div class="ph">${placeholderInner(item)}</div></div>`;
-  return `<div class="frame"><img src="${esc(src)}" alt="${esc(alt || item.name)}" data-ph="1"><div class="ph" hidden>${placeholderInner(item)}</div></div>`;
+  return `<div class="frame"><img src="${esc(src)}" alt="${esc(alt || item.name)}" data-ph="1" draggable="false"><div class="ph" hidden>${placeholderInner(item)}</div></div>`;
 }
 
 function carePills(item) {
@@ -416,7 +420,7 @@ function reviewHtml() {
   const body = deck.length
     ? `${reviewCardHtml(deck[0], deck.length)}
       <p class="gesture-hint">Swipe right to keep · left to drop</p>`
-    : `<div class="empty review-empty"><h2>You're all caught up</h2><p class="muted">No wishlist suggestions are waiting. New pieces from another writer will appear here automatically.</p></div>`;
+    : `<div class="empty review-empty"><h2>You're all caught up</h2><p class="muted">No wishlist suggestions are waiting. New suggestions will show up here.</p></div>`;
   return `<section class="view view-review" id="view-review">
     <div class="review-head">
       <div>
@@ -627,6 +631,11 @@ function sheetHtml() {
 }
 
 function render() {
+  if (reviewDrag) {
+    reviewRenderQueued = true;
+    return;
+  }
+  reviewRenderQueued = false;
   document.body.classList.toggle("sheet-open", !!ui.sheet);
   const app = document.getElementById("app");
   const sheets = document.getElementById("sheet-root");
@@ -903,9 +912,10 @@ function closeReview() {
   render();
 }
 
-function decideReview(kind) {
+function decideReview(kind, expectedId) {
   const item = currentReviewItem();
   if (!item) return;
+  if (expectedId && item.id !== expectedId) return;
   ui.reviewUndo.push({ id: item.id, status: item.status });
   const now = lisbonTimestamp();
   const next = kind === "accept" ? acceptWishlistItem(state, item.id, now) : rejectWishlistItem(state, item.id, now);
@@ -1238,8 +1248,11 @@ async function boot() {
   startQuietSync();
 }
 
-const SWIPE_PX = 72;
-let reviewDrag = null;
+function flushReviewRender() {
+  if (!reviewRenderQueued) return;
+  reviewRenderQueued = false;
+  render();
+}
 
 function reviewCardFromEvent(event) {
   return event.target.closest?.(".review-card") || null;
@@ -1252,6 +1265,7 @@ function onReviewPointerDown(event) {
   if (!card) return;
   if (event.target.closest("a, button, input, textarea, select, label")) return;
   reviewDrag = {
+    id: card.dataset.id,
     card,
     x: event.clientX,
     y: event.clientY,
@@ -1293,21 +1307,28 @@ function onReviewPointerMove(event) {
 
 function onReviewPointerUp(commitSwipe) {
   if (!reviewDrag) return;
-  const { card, dx, dy, mode } = reviewDrag;
+  const { id, card, dx, dy, mode } = reviewDrag;
   reviewDrag = null;
-  card.classList.remove("is-keep", "is-drop");
-  if (mode !== "swipe") {
-    card.style.transform = "";
-    return;
+  if (card.isConnected) {
+    card.classList.remove("is-keep", "is-drop");
+    if (mode !== "swipe") card.style.transform = "";
   }
-  const accept = commitSwipe && dx > SWIPE_PX && Math.abs(dx) > Math.abs(dy);
-  const reject = commitSwipe && dx < -SWIPE_PX && Math.abs(dx) > Math.abs(dy);
+  const accept = commitSwipe && mode === "swipe" && dx > SWIPE_PX && Math.abs(dx) > Math.abs(dy);
+  const reject = commitSwipe && mode === "swipe" && dx < -SWIPE_PX && Math.abs(dx) > Math.abs(dy);
   if (!accept && !reject) {
-    card.style.transition = "transform 0.16s ease";
-    card.style.transform = "";
+    if (card.isConnected && mode === "swipe") {
+      card.style.transition = "transform 0.16s ease";
+      card.style.transform = "";
+    }
+    flushReviewRender();
     return;
   }
-  decideReview(accept ? "accept" : "reject");
+  if (!card.isConnected || currentReviewItem()?.id !== id) {
+    flushReviewRender();
+    return;
+  }
+  decideReview(accept ? "accept" : "reject", id);
+  flushReviewRender();
 }
 
 function onHashChange() {
@@ -1337,13 +1358,16 @@ document.addEventListener("keydown", (event) => {
   if (event.target.closest?.("input, select, textarea")) return;
   if (event.key === "ArrowLeft") {
     event.preventDefault();
-    decideReview("reject");
+    if (!event.repeat) decideReview("reject");
   } else if (event.key === "ArrowRight") {
     event.preventDefault();
-    decideReview("accept");
+    if (!event.repeat) decideReview("accept");
   } else if (event.key === "z" || event.key === "Z") {
     undoReview();
   }
+});
+document.addEventListener("dragstart", (event) => {
+  if (event.target.closest?.(".review-card")) event.preventDefault();
 });
 window.addEventListener("error", (event) => {
   const target = event.target;

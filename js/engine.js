@@ -9,7 +9,7 @@ import {
   FORMALITY_RANK,
   HEAVY_OUTER,
   LIGHT_COLORS,
-} from "./vocab.js";
+} from "./vocab.js?v=6";
 
 export function layerPlan(tempC) {
   if (tempC >= 20) {
