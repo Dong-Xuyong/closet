@@ -1,7 +1,7 @@
 {
   "app": "closet",
   "version": 1,
-  "updatedAt": "2026-12-27T14:43:14+00:00",
+  "updatedAt": "2026-12-29T21:33:18+00:00",
   "profile": {
     "heightCm": 171,
     "sizes": {
@@ -8047,15 +8047,16 @@
         "formal"
       ],
       "formality": "smart-casual",
-      "status": "owned",
+      "status": "archived",
       "image": "images/cl_gold_green_jade_signet_ring.webp",
       "fit": "regular",
-      "updatedAt": "2026-11-27T01:06:00+00:00",
+      "updatedAt": "2026-12-29T21:33:18+00:00",
       "createdAt": "2026-11-27T00:50:00+00:00",
       "notes": "Statement vintage-luxe gold signet ring with dark green cabochon stone — huge mafia-boss character piece.",
       "meta": {
         "addedAt": "2026-11-27T00:50:00+00:00",
-        "updatedAt": "2026-11-27T01:06:00+00:00"
+        "updatedAt": "2026-12-29T21:33:18+00:00",
+        "archivedReason": "Dong doesn't like it (29 Dec 2026); don't suggest in outfits."
       }
     },
     {
