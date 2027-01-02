@@ -6,13 +6,14 @@ import test from "node:test";
 const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
 test("the page is a static GitHub Pages shell wired to dong-ui", () => {
-  assert.match(html, /href="dong-ui\/theme\.css"/);
-  assert.match(html, /src="dong-ui\/theme\.js"/);
+  assert.match(html, /href="dong-ui\/theme\.css\?v=9"/);
+  assert.match(html, /src="dong-ui\/theme\.js\?v=8"/);
   assert.match(html, /src="dong-ui\/gh-sync\.js"/);
-  assert.match(html, /src="js\/app\.js\?v=6"/);
-  assert.match(html, /href="styles\.css\?v=6"/);
+  assert.match(html, /src="js\/app\.js\?v=7"/);
+  assert.match(html, /href="styles\.css\?v=7"/);
   assert.match(html, /href="https:\/\/dong-xuyong\.github\.io\/"/);
-  assert.match(html, /<h1><a class="dx-title-link" href="https:\/\/dong-xuyong\.github\.io\/" aria-label="Back to apps hub">Closet<\/a><\/h1>/);
+  assert.match(html, /<h1 class="dong-topbar__title"><a href="https:\/\/dong-xuyong\.github\.io\/" title="Back to Hub">Closet<\/a><\/h1>/);
+  assert.match(html, /<html lang="en" data-dong-ui>/);
   assert.equal(html.includes("dong-home-link"), false);
   assert.equal(html.includes("data-dong-theme-toggle"), false);
   assert.match(html, /data-view="today"/);

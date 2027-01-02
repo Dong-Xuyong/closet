@@ -1,9 +1,11 @@
 /**
- * dong-ui — CloudCLI-inspired design tokens (original reimplementation).
- * Light: warm cream. Dark: near-black. Toggle via html.dark + theme.js.
+ * dong-ui — Canonical shared design system for Dong's Hub and apps.
+ * Warm-cream light (#f6f4ef / #ffffff) and obsidian dark (#141414 / #1f1f1f).
+ * Toggle via html.dark + theme.js. Optional per-app highlight via --app-accent.
  */
 
 :root {
+  /* Core HSL tokens (preserved for full sub-app compatibility) */
   --background: 44 22% 96%;
   --foreground: 36 25% 4%;
   --card: 0 0% 100%;
@@ -25,6 +27,7 @@
   --ring: 221.2 83.2% 53.3%;
   --radius: 0.5rem;
 
+  /* Exact palette hex tokens */
   --bg-hex: #f6f4ef;
   --fg-hex: #0d0b08;
   --card-hex: #ffffff;
@@ -34,13 +37,29 @@
   --border-hex: #e2e0d9;
   --theme-color: #f6f4ef;
 
-  --nav-glass-bg: 44 22% 96% / 0.7;
+  /* Shared surface, elevation & geometry tokens */
+  --card-radius: 16px;
+  --btn-radius: 12px;
+  --pill-radius: 999px;
+  --surface-glass: hsl(var(--card) / 0.9);
+  --surface-glass-strong: hsl(var(--card) / 0.95);
+  --surface-border: hsl(var(--border) / 0.9);
+  --surface-specular: hsl(0 0% 100% / 0.85);
+  --row-hover: hsl(36 25% 4% / 0.045);
+  --shadow-sm: 0 1px 2px hsl(36 25% 4% / 0.05), 0 4px 12px -4px hsl(36 25% 4% / 0.08);
+  --shadow-md: 0 2px 6px -1px hsl(36 25% 4% / 0.08), 0 10px 26px -8px hsl(36 25% 4% / 0.16);
+  --shadow-hover: 0 4px 10px -2px hsl(36 25% 4% / 0.11), 0 16px 32px -10px hsl(36 25% 4% / 0.22);
+
+  --nav-glass-bg: 44 22% 96% / 0.78;
   --nav-glass-blur: 20px;
   --nav-glass-saturate: 1.8;
 
+  /* Typography & per-app accent */
   --font-sans: "Encode Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
   --app-accent: hsl(var(--primary));
+  --app-accent-soft: color-mix(in srgb, var(--app-accent) 12%, transparent);
+  --app-accent-border: color-mix(in srgb, var(--app-accent) 28%, hsl(var(--border)));
 
   /* Compatibility aliases for existing app CSS (do not clobber HSL tokens) */
   --bg: hsl(var(--background));
@@ -55,7 +74,7 @@
   --text-mute: hsl(var(--muted-foreground));
   --muted-text: hsl(var(--muted-foreground));
   --line: hsl(var(--border));
-  --surface: hsl(var(--card) / 0.85);
+  --surface: hsl(var(--card) / 0.88);
   --font-body: var(--font-sans);
   --font-ui: var(--font-sans);
   --font-display: var(--font-sans);
@@ -93,9 +112,21 @@ html.dark {
   --border-hex: #2b2b2b;
   --theme-color: #141414;
 
-  --nav-glass-bg: 0 0% 12% / 0.55;
+  --surface-glass: hsl(var(--card) / 0.86);
+  --surface-glass-strong: hsl(var(--card) / 0.93);
+  --surface-border: hsl(0 0% 100% / 0.11);
+  --surface-specular: hsl(0 0% 100% / 0.08);
+  --row-hover: hsl(0 0% 100% / 0.055);
+  --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.35), 0 4px 12px -4px hsl(0 0% 0% / 0.45);
+  --shadow-md: 0 2px 6px -1px hsl(0 0% 0% / 0.4), 0 12px 28px -8px hsl(0 0% 0% / 0.58);
+  --shadow-hover: 0 4px 12px -2px hsl(0 0% 0% / 0.48), 0 18px 36px -10px hsl(0 0% 0% / 0.72);
+
+  --nav-glass-bg: 0 0% 10% / 0.72;
   --nav-glass-blur: 24px;
   --nav-glass-saturate: 1.6;
+
+  --app-accent-soft: color-mix(in srgb, var(--app-accent) 18%, transparent);
+  --app-accent-border: color-mix(in srgb, var(--app-accent) 32%, hsl(0 0% 100% / 0.12));
 
   --bg: hsl(var(--background));
   --bg-deep: hsl(0 0% 6%);
@@ -174,6 +205,12 @@ label {
   }
 }
 
+.tnum,
+.ui-metric {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frosted navigation glass */
 .nav-glass {
   background: hsl(var(--nav-glass-bg));
   backdrop-filter: blur(var(--nav-glass-blur)) saturate(var(--nav-glass-saturate));
@@ -181,35 +218,111 @@ label {
     saturate(var(--nav-glass-saturate));
 }
 
+/* Shared elevated card primitive */
 .ui-card {
   background: hsl(var(--card));
   color: hsl(var(--card-foreground));
-  border: 1px solid hsl(var(--border) / 0.7);
-  border-radius: calc(var(--radius) + 4px);
-  box-shadow: 0 1px 2px hsl(0 0% 0% / 0.04);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--card-radius);
+  box-shadow: inset 0 1px 0 var(--surface-specular), var(--shadow-sm);
 }
 
+.ui-card--accent {
+  background: color-mix(in srgb, var(--app-accent) 4%, hsl(var(--card)));
+  border-color: var(--app-accent-border);
+}
+
+/* Shared pill / filter chip primitives */
+.ui-pill,
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: var(--pill-radius);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ui-pill {
+  padding: 0.22rem 0.6rem;
+  font-size: 0.75rem;
+  border: 1px solid transparent;
+  background: hsl(var(--secondary));
+  color: hsl(var(--muted-foreground));
+}
+
+.ui-pill--accent {
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+}
+
+.ui-chip {
+  min-height: 2.25rem;
+  padding: 0 0.85rem;
+  font-size: 0.82rem;
+  border: 1px solid var(--surface-border);
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease,
+    color 150ms ease, transform 100ms ease;
+}
+
+.ui-chip:hover {
+  background: hsl(var(--secondary));
+}
+
+.ui-chip:active {
+  transform: scale(0.98);
+}
+
+.ui-chip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.35);
+}
+
+.ui-chip.is-active,
+.ui-chip[aria-pressed="true"],
+.ui-chip[aria-current="page"] {
+  background: var(--app-accent-soft);
+  border-color: var(--app-accent-border);
+  color: var(--app-accent);
+}
+
+/* Shared button primitives (44px mobile tap target, 12px radius) */
 .ui-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  height: 2.5rem;
-  padding: 0 1rem;
-  border-radius: var(--radius);
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 1.05rem;
+  border-radius: var(--btn-radius);
   border: 1px solid transparent;
   font-family: var(--font-sans);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-decoration: none;
   cursor: pointer;
-  background: hsl(var(--primary));
+  background: var(--app-accent);
   color: hsl(var(--primary-foreground));
+  box-shadow: 0 1px 2px hsl(0 0% 0% / 0.12);
   transition: background-color 150ms ease, border-color 150ms ease,
-    transform 100ms ease;
+    filter 150ms ease, transform 100ms ease;
 }
 
 .ui-btn:hover {
-  filter: brightness(1.05);
+  filter: brightness(1.06);
+}
+
+.ui-btn:active {
+  transform: scale(0.98);
 }
 
 .ui-btn:focus-visible {
@@ -220,9 +333,17 @@ label {
 .ui-btn-ghost {
   background: hsl(var(--secondary));
   color: hsl(var(--secondary-foreground));
-  border-color: hsl(var(--border) / 0.6);
+  border-color: var(--surface-border);
+  box-shadow: none;
 }
 
+.ui-btn-ghost:hover {
+  filter: none;
+  background: color-mix(in srgb, var(--app-accent) 8%, hsl(var(--secondary)));
+  border-color: var(--app-accent-border);
+}
+
+/* Shared theme toggle switch */
 .dong-theme-toggle {
   position: fixed;
   top: max(0.75rem, env(safe-area-inset-top));
@@ -234,14 +355,14 @@ label {
   width: 2.75rem;
   height: 1.75rem;
   padding: 0;
-  border: 1px solid hsl(var(--border) / 0.7);
-  border-radius: 999px;
-  background: hsl(var(--card) / 0.85);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--pill-radius);
+  background: var(--surface-glass);
   backdrop-filter: blur(12px) saturate(1.4);
   -webkit-backdrop-filter: blur(12px) saturate(1.4);
   color: hsl(var(--foreground));
   cursor: pointer;
-  box-shadow: 0 1px 8px hsl(0 0% 0% / 0.08);
+  box-shadow: var(--shadow-sm);
 }
 
 .dong-theme-toggle:focus-visible {
@@ -276,7 +397,7 @@ label {
   left: 2px;
   width: calc(1.75rem - 6px);
   height: calc(1.75rem - 6px);
-  border-radius: 999px;
+  border-radius: var(--pill-radius);
   background: hsl(var(--primary));
   transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: none;
@@ -286,6 +407,7 @@ html.dark .dong-theme-toggle__knob {
   transform: translateX(1rem);
 }
 
+/* Shared sticky topbar for sub-apps (use with .nav-glass) */
 .dong-topbar {
   position: sticky;
   top: 0;
@@ -294,37 +416,757 @@ html.dark .dong-theme-toggle__knob {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  min-height: 3rem;
-  padding: 0.5rem 1rem;
+  min-height: 3.5rem;
+  padding: 0.5rem max(1rem, env(safe-area-inset-right)) 0.5rem
+    max(1rem, env(safe-area-inset-left));
   padding-top: max(0.5rem, env(safe-area-inset-top));
-  border-bottom: 1px solid hsl(var(--border) / 0.5);
+  border-bottom: 1px solid var(--surface-border);
+  color: hsl(var(--foreground));
+}
+
+.dong-topbar__back {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border-radius: var(--pill-radius);
+  border: 1px solid var(--surface-border);
+  background: hsl(var(--card) / 0.85);
+  color: hsl(var(--foreground));
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;
+}
+
+.dong-topbar__back:hover {
+  background: hsl(var(--secondary));
+  border-color: var(--app-accent-border);
+}
+
+.dong-topbar__back:active {
+  transform: scale(0.98);
+}
+
+.dong-topbar__back:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.35);
+}
+
+.dong-topbar__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* App title is the Hub link: inherit title type/color, no underline, 44px tap target. */
+a.dong-topbar__title,
+.dong-topbar__title a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+
+a.dong-topbar__title:hover,
+.dong-topbar__title a:hover {
+  opacity: 0.72;
+}
+
+a.dong-topbar__title:focus-visible,
+.dong-topbar__title a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.35);
+  border-radius: 0.35rem;
+}
+
+.dong-topbar__actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .dong-topbar .dong-theme-toggle {
   position: static;
 }
 
-.dong-home-link {
+/* ==========================================================================
+   dong-ui v9 — unified app layer.
+   Opt in with <html data-dong-ui>. Pages without the attribute are untouched.
+   ========================================================================== */
+
+:root[data-dong-ui] {
+  --ui-bg: #f6f4ef;
+  --ui-surface: #ffffff;
+  --ui-surface-2: #ebeae5;
+  --ui-text: #0d0b08;
+  --ui-text-muted: #5c574f;
+  --ui-border: #e2e0d9;
+  --ui-border-strong: #8a857a;
+  --ui-primary: #2563eb;
+  --ui-primary-hover: #1d4ed8;
+  --ui-on-primary: #ffffff;
+  --ui-accent: #1d4ed8;
+  --ui-success: #166534;
+  --ui-warning: #854d0e;
+  --ui-danger: #b91c1c;
+  --ui-orange: #9a3412;
+  --ui-violet: #6d28d9;
+  --ui-teal: #115e59;
+  --ui-tint: 10%;
+  --ui-overlay: rgb(13 11 8 / 0.45);
+
+  --ui-text-xs: 0.75rem;
+  --ui-text-sm: 0.875rem;
+  --ui-text-md: 1rem;
+  --ui-text-lg: 1.125rem;
+  --ui-text-xl: 1.375rem;
+  --ui-text-2xl: 1.75rem;
+
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 24px;
+  --ui-space-6: 32px;
+
+  --ui-radius-sm: 8px;
+  --ui-radius: 12px;
+  --ui-radius-lg: 16px;
+  --ui-radius-pill: 999px;
+  --ui-tap: 44px;
+  --ui-topbar-h: 56px;
+  --ui-max: 720px;
+  --ui-shadow: var(--shadow-sm);
+  --ui-shadow-lg: var(--shadow-md);
+}
+
+:root[data-dong-ui].dark {
+  --ui-bg: #141414;
+  --ui-surface: #1f1f1f;
+  --ui-surface-2: #2b2b2b;
+  --ui-text: #efeeec;
+  --ui-text-muted: #b8b8b8;
+  --ui-border: #333333;
+  --ui-border-strong: #767676;
+  --ui-accent: #93c5fd;
+  --ui-success: #86efac;
+  --ui-warning: #fcd34d;
+  --ui-danger: #fca5a5;
+  --ui-orange: #fdba74;
+  --ui-violet: #c4b5fd;
+  --ui-teal: #5eead4;
+  --ui-tint: 14%;
+  --ui-overlay: rgb(0 0 0 / 0.6);
+}
+
+:root[data-dong-ui] {
+  --ui-accent-soft: color-mix(in srgb, var(--ui-accent) var(--ui-tint), var(--ui-surface));
+  --ui-success-soft: color-mix(in srgb, var(--ui-success) var(--ui-tint), var(--ui-surface));
+  --ui-warning-soft: color-mix(in srgb, var(--ui-warning) var(--ui-tint), var(--ui-surface));
+  --ui-danger-soft: color-mix(in srgb, var(--ui-danger) var(--ui-tint), var(--ui-surface));
+  --ui-orange-soft: color-mix(in srgb, var(--ui-orange) var(--ui-tint), var(--ui-surface));
+  --ui-violet-soft: color-mix(in srgb, var(--ui-violet) var(--ui-tint), var(--ui-surface));
+  --ui-teal-soft: color-mix(in srgb, var(--ui-teal) var(--ui-tint), var(--ui-surface));
+
+  /* Point the older aliases at the shared palette. */
+  --app-accent: var(--ui-accent);
+  --app-accent-soft: var(--ui-accent-soft);
+  --app-accent-border: color-mix(in srgb, var(--ui-accent) 35%, var(--ui-surface));
+  --bg: var(--ui-bg);
+  --bg-deep: var(--ui-surface-2);
+  --bg-mid: var(--ui-surface-2);
+  --bg-raised: var(--ui-surface);
+  --bg-card: var(--ui-surface);
+  --bg-elevated: var(--ui-surface-2);
+  --ink: var(--ui-text);
+  --text: var(--ui-text);
+  --text-dim: var(--ui-text-muted);
+  --text-mute: var(--ui-text-muted);
+  --muted-text: var(--ui-text-muted);
+  --line: var(--ui-border);
+  --surface: var(--ui-surface);
+  --surface-border: var(--ui-border);
+
+  /* Aliases from the retired /ui/shell.css kit. */
+  --dx-font: var(--font-sans);
+  --dx-radius: var(--ui-radius-lg);
+  --dx-radius-sm: var(--ui-radius);
+  --dx-blur: 0px;
+  --dx-gap: var(--ui-space-3);
+  --dx-on-bg: var(--ui-text);
+  --dx-bg: var(--ui-bg);
+  --dx-text: var(--ui-text);
+  --dx-fg: var(--ui-text);
+  --dx-muted: var(--ui-text-muted);
+  --dx-card: var(--ui-surface);
+  --dx-card-solid: var(--ui-surface);
+  --dx-border: var(--ui-border);
+  --dx-accent: var(--ui-accent);
+  --dx-accent-fg: var(--ui-on-primary);
+  --dx-accent-soft: var(--ui-accent-soft);
+  --dx-primary: var(--ui-accent);
+  --dx-primary-fg: var(--ui-on-primary);
+  --dx-primary-soft: var(--ui-accent-soft);
+  --dx-ring: var(--ui-accent);
+  --dx-header: hsl(var(--nav-glass-bg));
+  --dx-shadow: var(--ui-shadow);
+  --dx-overlay: none;
+
+  background: var(--ui-bg);
+  scroll-padding-top: calc(var(--ui-topbar-h) + var(--ui-space-3));
+}
+
+/* Legacy kit rules paint text on --dx-accent, so keep that pair readable in dark. */
+:root[data-dong-ui].dark {
+  --dx-accent-fg: #141414;
+  --dx-primary-fg: #141414;
+}
+
+/* Base */
+:where([data-dong-ui]) body {
+  margin: 0;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-family: var(--font-sans);
+  font-size: var(--ui-text-md);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-dong-ui] [hidden] { display: none !important; }
+:where([data-dong-ui]) :where(h1, h2, h3, h4) {
+  font-family: var(--font-sans);
+  color: inherit;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+:where([data-dong-ui]) :where(h1) { font-size: var(--ui-text-xl); line-height: 1.25; font-weight: 700; }
+:where([data-dong-ui]) :where(h2) { font-size: var(--ui-text-lg); line-height: 1.3; font-weight: 600; }
+:where([data-dong-ui]) :where(h3, h4) { font-size: var(--ui-text-md); line-height: 1.35; font-weight: 600; }
+:where([data-dong-ui]) :where(a) { color: var(--ui-accent); text-underline-offset: 2px; }
+:where([data-dong-ui]) :where(button, input, select, textarea) { font-family: inherit; }
+:where([data-dong-ui]) :where(button, [role="button"], a, summary, label) { touch-action: manipulation; }
+:where([data-dong-ui]) :where(img, video) { max-width: 100%; }
+:where([data-dong-ui]) :where(table, time, output, progress, meter, .ui-stat__value, .ui-btn, .ui-tab) {
+  font-variant-numeric: tabular-nums;
+}
+:where([data-dong-ui]) :where(code, kbd, pre) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+}
+:where([data-dong-ui]) :where(hr) { border: 0; border-top: 1px solid var(--ui-border); }
+[data-dong-ui] :focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+[data-dong-ui] :is(h1, h2, h3, main, [tabindex="-1"]):not(a, button, input, select, textarea, summary):focus {
+  outline: none;
+}
+
+/* Topbar. Doubled selector keeps every app's bar identical. */
+:root[data-dong-ui] :is(.dong-topbar, .dx-header) {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-2);
+  min-height: var(--ui-topbar-h);
+  margin: 0;
+  padding: 5px max(var(--ui-space-4), env(safe-area-inset-right)) 5px max(var(--ui-space-4), env(safe-area-inset-left));
+  padding-top: max(5px, env(safe-area-inset-top));
+  border: 0;
+  border-bottom: 1px solid var(--ui-border);
+  border-radius: 0;
+  box-shadow: none;
+  background: hsl(var(--nav-glass-bg));
+  -webkit-backdrop-filter: blur(var(--nav-glass-blur)) saturate(var(--nav-glass-saturate));
+  backdrop-filter: blur(var(--nav-glass-blur)) saturate(var(--nav-glass-saturate));
+  color: var(--ui-text);
+  font-family: var(--font-sans);
+}
+:root[data-dong-ui] :is(.dong-topbar__title, .dx-title) {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  font-family: var(--font-sans);
+  font-size: var(--ui-text-lg);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--ui-text);
+}
+:root[data-dong-ui] :is(.dong-topbar__title a, a.dong-topbar__title, .dx-title-link, a.dx-title) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  min-width: var(--ui-tap);
+  min-height: var(--ui-tap);
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  background: none;
+  box-shadow: none;
+  color: var(--ui-text);
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+}
+:root[data-dong-ui] :is(.dong-topbar__actions, .dx-actions) {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  margin-left: auto;
+}
+
+/* Layout */
+.ui-main,
+:where([data-dong-ui]) :where(.dx-main) {
+  width: 100%;
+  max-width: calc(var(--ui-max) + 2 * var(--ui-space-4));
+  margin-inline: auto;
+  padding: var(--ui-space-4) var(--ui-space-4) calc(var(--ui-space-6) + env(safe-area-inset-bottom));
+}
+.ui-main--wide { --ui-max: 1080px; }
+.ui-stack { display: flex; flex-direction: column; gap: var(--ui-space-3); }
+.ui-stack > * { margin-block: 0; }
+.ui-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-2); }
+.ui-row--between { justify-content: space-between; }
+.ui-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--ui-space-3); }
+.ui-eyebrow {
+  margin: 0;
+  font-size: var(--ui-text-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ui-text-muted);
+}
+.ui-section-title { margin: 0; font-size: var(--ui-text-lg); font-weight: 600; line-height: 1.3; }
+.ui-muted,
+:where([data-dong-ui]) :where(.dx-muted) { color: var(--ui-text-muted); }
+:where([data-dong-ui]) :where(.dx-on-bg) { color: var(--ui-text); text-shadow: none; }
+
+/* Cards */
+[data-dong-ui] .ui-card,
+:where([data-dong-ui]) :where(.dx-card) {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+:where([data-dong-ui]) :where(.ui-card, .dx-card) { padding: var(--ui-space-4); }
+[data-dong-ui] .ui-card--inset {
+  background: color-mix(in srgb, var(--ui-surface-2) 55%, var(--ui-surface));
+  border-radius: var(--ui-radius);
+  box-shadow: none;
+}
+.ui-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-1);
+  min-width: 0;
+  padding: var(--ui-space-3);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+}
+.ui-stat__value { font-size: var(--ui-text-xl); font-weight: 700; line-height: 1.25; }
+.ui-stat__label { font-size: var(--ui-text-xs); font-weight: 600; line-height: 1.4; color: var(--ui-text-muted); }
+
+/* Buttons */
+[data-dong-ui] .ui-btn,
+:where([data-dong-ui]) :where(.dx-btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  margin-left: auto;
-  border-radius: 999px;
-  color: hsl(var(--muted-foreground));
+  gap: var(--ui-space-2);
+  min-width: var(--ui-tap);
+  min-height: var(--ui-tap);
+  padding: 0 var(--ui-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius);
+  background: var(--ui-primary);
+  color: var(--ui-on-primary);
+  box-shadow: none;
+  font-family: var(--font-sans);
+  font-size: var(--ui-text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
   text-decoration: none;
-  transition: color 0.15s, background-color 0.15s;
+  text-transform: none;
+  cursor: pointer;
+}
+[data-dong-ui] a.dx-btn { color: var(--ui-on-primary); text-decoration: none; }
+[data-dong-ui] a.dx-btn--ghost { color: var(--ui-text); }
+[data-dong-ui] .ui-btn:hover,
+:where([data-dong-ui]) :where(.dx-btn):hover { filter: none; background: var(--ui-primary-hover); }
+[data-dong-ui] .ui-btn-ghost,
+:where([data-dong-ui]) :where(.dx-btn--ghost) {
+  background: var(--ui-surface-2);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+[data-dong-ui] .ui-btn-ghost:hover,
+:where([data-dong-ui]) :where(.dx-btn--ghost):hover {
+  background: color-mix(in srgb, var(--ui-text) 8%, var(--ui-surface-2));
+  border-color: var(--ui-border);
+}
+[data-dong-ui] .ui-btn-quiet { background: transparent; color: var(--ui-accent); border-color: transparent; }
+[data-dong-ui] .ui-btn-quiet:hover { background: var(--ui-accent-soft); }
+[data-dong-ui] .ui-btn-danger { background: var(--ui-danger-soft); color: var(--ui-danger); border-color: transparent; }
+[data-dong-ui] .ui-btn-danger:hover { background: var(--ui-danger-soft); border-color: var(--ui-danger); }
+[data-dong-ui] .ui-btn--block { display: flex; width: 100%; }
+[data-dong-ui] .ui-icon-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ui-tap);
+  height: var(--ui-tap);
+  min-width: var(--ui-tap);
+  min-height: var(--ui-tap);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius);
+  background: transparent;
+  color: var(--ui-text);
+  box-shadow: none;
+  font: inherit;
+  font-size: var(--ui-text-lg);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+[data-dong-ui] .ui-icon-btn:hover { background: var(--row-hover); }
+[data-dong-ui] .ui-icon-btn:is([aria-pressed="true"], .is-active) { background: var(--ui-accent-soft); color: var(--ui-accent); }
+[data-dong-ui] :is(.ui-btn, .ui-icon-btn, .ui-chip, .ui-tab, .dx-btn):is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+[data-dong-ui] :is(.ui-btn, .ui-chip, .dong-topbar__title a, a.dong-topbar__title):focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.ui-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.dong-home-link:hover,
-.dong-home-link:focus-visible {
-  color: hsl(var(--foreground));
-  background: hsl(var(--muted-foreground) / 0.12);
+/* Chips and pills */
+[data-dong-ui] .ui-chip {
+  min-width: var(--ui-tap);
+  min-height: var(--ui-tap);
+  padding: 0 var(--ui-space-4);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  box-shadow: none;
+  font-size: var(--ui-text-sm);
+  font-weight: 600;
 }
+[data-dong-ui] .ui-chip:hover { background: var(--ui-surface-2); }
+[data-dong-ui] .ui-chip:is(.is-active, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="page"], [aria-current="true"]) {
+  background: var(--ui-accent-soft);
+  border-color: var(--ui-accent);
+  color: var(--ui-accent);
+}
+[data-dong-ui] .ui-pill {
+  padding: 2px 10px;
+  border: 0;
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-surface-2);
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-xs);
+  font-weight: 600;
+  line-height: 1.6;
+}
+[data-dong-ui] button.ui-pill,
+[data-dong-ui] a.ui-pill { position: relative; cursor: pointer; }
+/* Invisible hit area so small pill buttons still offer 44px. */
+[data-dong-ui] :is(button, a).ui-pill::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((100% - var(--ui-tap)) / 2));
+}
+[data-dong-ui] .ui-pill--accent { background: var(--ui-accent-soft); color: var(--ui-accent); }
+[data-dong-ui] .ui-pill--success { background: var(--ui-success-soft); color: var(--ui-success); }
+[data-dong-ui] .ui-pill--warning { background: var(--ui-warning-soft); color: var(--ui-warning); }
+[data-dong-ui] .ui-pill--danger { background: var(--ui-danger-soft); color: var(--ui-danger); }
 
-/* App headers often push the toggle right with an auto margin; the link takes that role. */
-.dong-home-link + .dong-theme-toggle {
-  margin-left: 0 !important;
+/* Tabs */
+[data-dong-ui] .ui-tabs,
+:where([data-dong-ui]) :where(.dx-tabs, .suite-nav) {
+  display: flex;
+  gap: var(--ui-space-1);
+  padding: var(--ui-space-1);
+  border: 0;
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-surface-2);
+  box-shadow: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where([data-dong-ui]) :where(.dx-tabs, .suite-nav) {
+  width: min(560px, calc(100% - 2 * var(--ui-space-4)));
+  margin: var(--ui-space-3) auto 0;
+}
+[data-dong-ui] .ui-tab,
+:where([data-dong-ui]) :where(.dx-tab, .dx-tabs > a, .dx-tabs > button, .suite-nav > a) {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--ui-tap);
+  padding: 0 var(--ui-space-3);
+  border: 0;
+  border-radius: var(--ui-radius-pill);
+  background: transparent;
+  color: var(--ui-text-muted);
+  box-shadow: none;
+  font-family: var(--font-sans);
+  font-size: var(--ui-text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+[data-dong-ui] .ui-tab:is(.is-active, .active, [aria-selected="true"], [aria-pressed="true"], [aria-current="page"], [aria-current="true"]),
+:where([data-dong-ui]) :where(.dx-tab, .dx-tabs > *, .suite-nav > *):where([aria-current="page"], [aria-selected="true"]) {
+  background: var(--ui-surface);
+  color: var(--ui-accent);
+  box-shadow: var(--ui-shadow);
+}
+[data-dong-ui] .ui-tab:focus-visible { outline-offset: -2px; }
+[data-dong-ui] .ui-tabbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  gap: var(--ui-space-1);
+  padding: var(--ui-space-1) var(--ui-space-2) calc(var(--ui-space-1) + env(safe-area-inset-bottom));
+  border: 0;
+  border-top: 1px solid var(--ui-border);
+  border-radius: 0;
+  background: hsl(var(--nav-glass-bg));
+  -webkit-backdrop-filter: blur(var(--nav-glass-blur));
+  backdrop-filter: blur(var(--nav-glass-blur));
+  box-shadow: none;
+}
+[data-dong-ui] .ui-tabbar .ui-tab {
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 140px;
+  min-height: 52px;
+  padding: 0 var(--ui-space-1);
+  border-radius: var(--ui-radius);
+  font-size: var(--ui-text-xs);
+}
+[data-dong-ui] .ui-tabbar .ui-tab:is(.is-active, .active, [aria-selected="true"], [aria-current="page"]) {
+  background: var(--ui-accent-soft);
+  box-shadow: none;
+}
+[data-dong-ui] body:has(.ui-tabbar) { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+
+/* Forms */
+.ui-field { display: flex; flex-direction: column; gap: var(--ui-space-1); min-width: 0; }
+.ui-label,
+.ui-field > label { font-size: var(--ui-text-sm); font-weight: 600; line-height: 1.45; color: var(--ui-text); }
+[data-dong-ui] .ui-input,
+:where([data-dong-ui]) :where(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="url"], input[type="tel"], input[type="number"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--ui-tap);
+  padding: var(--ui-space-2) var(--ui-space-3);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-surface);
+  color: var(--ui-text);
+  box-shadow: none;
+  font-family: var(--font-sans);
+  font-size: var(--ui-text-md);
+  line-height: 1.4;
+}
+:where([data-dong-ui]) :where(textarea) { min-height: 96px; resize: vertical; }
+[data-dong-ui] :is(input, textarea)::placeholder { color: var(--ui-text-muted); opacity: 0.85; }
+[data-dong-ui] :is(input, select, textarea):focus-visible { outline-offset: 0; border-color: var(--ui-accent); }
+:where([data-dong-ui]) :where(input[type="checkbox"], input[type="radio"], input[type="range"], progress) { accent-color: var(--ui-primary); }
+:where([data-dong-ui]) :where(input[type="checkbox"], input[type="radio"]) { width: 20px; height: 20px; }
+:where([data-dong-ui]) :where(input[type="range"]) { min-height: var(--ui-tap); }
+
+/* Feedback */
+[data-dong-ui] .ui-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-2) var(--ui-space-3);
+  padding: var(--ui-space-3) var(--ui-space-4);
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: var(--ui-accent-soft);
+  color: var(--ui-text);
+  box-shadow: none;
+  font-size: var(--ui-text-sm);
+  line-height: 1.45;
+}
+[data-dong-ui] .ui-banner--success { background: var(--ui-success-soft); }
+[data-dong-ui] .ui-banner--warning { background: var(--ui-warning-soft); }
+[data-dong-ui] .ui-banner--danger { background: var(--ui-danger-soft); color: var(--ui-danger); }
+.ui-progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-surface-2);
+  appearance: none;
+  -webkit-appearance: none;
+}
+.ui-progress > * { display: block; height: 100%; border-radius: inherit; background: var(--ui-primary); }
+.ui-progress::-webkit-progress-bar { background: var(--ui-surface-2); }
+.ui-progress::-webkit-progress-value { background: var(--ui-primary); border-radius: inherit; }
+.ui-progress::-moz-progress-bar { background: var(--ui-primary); border-radius: inherit; }
+[data-dong-ui] .ui-dialog {
+  width: min(480px, calc(100% - 2 * var(--ui-space-4)));
+  max-height: calc(100dvh - 2 * var(--ui-space-4));
+  padding: var(--ui-space-5);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  box-shadow: var(--ui-shadow-lg);
+}
+:where([data-dong-ui]) dialog::backdrop { background: var(--ui-overlay); }
+
+/* Empty, loading, error and sync states */
+[data-dong-ui] .ui-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ui-space-2);
+  max-width: 100%;
+  padding: var(--ui-space-6) var(--ui-space-5);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  box-shadow: var(--ui-shadow);
+  text-align: center;
+}
+.ui-state__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--ui-space-1);
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-surface-2);
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-xl);
+  line-height: 1;
+}
+[data-dong-ui] .ui-state__title { margin: 0; font-size: var(--ui-text-lg); font-weight: 600; line-height: 1.3; color: var(--ui-text); }
+[data-dong-ui] .ui-state__text { margin: 0; max-width: 42ch; font-size: var(--ui-text-sm); line-height: 1.45; color: var(--ui-text-muted); }
+.ui-state__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ui-space-2); margin-top: var(--ui-space-2); }
+.ui-state--sync .ui-state__icon { background: var(--ui-accent-soft); color: var(--ui-accent); }
+.ui-state--error .ui-state__icon { background: var(--ui-danger-soft); color: var(--ui-danger); }
+[data-dong-ui] .ui-state--error .ui-state__title { color: var(--ui-danger); }
+.ui-spinner,
+.ui-state--loading::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--ui-surface-2);
+  border-top-color: var(--ui-primary);
+  border-radius: 50%;
+  animation: ui-spin 0.8s linear infinite;
+}
+.ui-skeleton {
+  display: block;
+  min-height: 16px;
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-surface-2);
+  animation: ui-pulse 1.4s ease-in-out infinite;
+}
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+@keyframes ui-pulse { 50% { opacity: 0.5; } }
+
+/* Accessibility helpers */
+.ui-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+[data-dong-ui] .ui-skip-link {
+  position: fixed;
+  top: var(--ui-space-2);
+  left: var(--ui-space-2);
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ui-tap);
+  padding: 0 var(--ui-space-4);
+  border-radius: var(--ui-radius);
+  background: var(--ui-primary);
+  color: var(--ui-on-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+[data-dong-ui] .ui-skip-link:focus { transform: none; }
+
+/* Mobile floor for controls an app has not migrated. Opt out with data-ui-compact. */
+@media (max-width: 640px) {
+  :where([data-dong-ui]) :where(button, summary, [role="button"], [role="tab"]):not(:where([data-ui-compact], [data-ui-compact] *, .ui-pill)) {
+    min-height: var(--ui-tap);
+  }
 }
