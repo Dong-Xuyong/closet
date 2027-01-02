@@ -10,7 +10,7 @@ No build step. GitHub Pages serves this folder as-is.
 - **Closet** — owned, wishlist, ordered, and archived pieces. Filter by category, formality, color, and occasion. Open a piece for the full etiquette card, or add and edit one. A photo upload is compressed to a small data-URL on `image`. Unreviewed wishlist pieces can be triaged one at a time from **Review N suggestions**, or directly at `#review`: swipe right or Accept to keep, swipe left or Reject to archive, Undo to put the card back.
 - **History** — worn outfits, newest first, with a 1–5 star rating.
 
-The home control returns to [dong-xuyong.github.io](https://dong-xuyong.github.io/).
+The **Closet** title in the top bar returns to [dong-xuyong.github.io](https://dong-xuyong.github.io/).
 
 ## Data
 

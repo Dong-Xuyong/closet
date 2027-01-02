@@ -61,6 +61,32 @@ const SILHOUETTE = {
   accessory: '<circle cx="40" cy="48" r="14" fill="none" stroke="currentColor" stroke-width="2.2"/>',
 };
 
+const ICONS = {
+  minus: "M5 12h14",
+  plus: "M12 5v14M5 12h14",
+  close: "M18 6 6 18M6 6l12 12",
+  star: "m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z",
+  link: "M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7",
+  hanger: "M10 6a2 2 0 1 1 2 2v2l-9 6a1 1 0 0 0 .6 2h16.8a1 1 0 0 0 .6-2l-9-6",
+  check: "m5 12 5 5L20 7",
+  alert: "M12 8v5M12 16.5v.5M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z",
+};
+
+function icon(name) {
+  return `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
+}
+
+function stateHtml(title, text, { kind = "", glyph = "hanger", actions = "" } = {}) {
+  return `<div class="ui-state${kind ? ` ui-state--${kind}` : ""}"${kind === "error" ? ' role="alert"' : ""}><span class="ui-state__icon" aria-hidden="true">${icon(glyph)}</span><h2 class="ui-state__title">${title}</h2><p class="ui-state__text">${text}</p>${actions ? `<div class="ui-state__actions">${actions}</div>` : ""}</div>`;
+}
+
+const STATUS_TONE = { owned: "success", wishlist: "warning", ordered: "accent" };
+
+function statusPill(status) {
+  const tone = STATUS_TONE[status];
+  return `ui-pill${tone ? ` ui-pill--${tone}` : ""}`;
+}
+
 const SUBCATEGORIES = ["coat", "puffer", "jacket", "shirt-jacket", "t-shirt", "shirt", "turtleneck", "crewneck", "hoodie", "trousers", "chinos", "jeans", "sneakers", "boots", "watch", "chain", "ring", "belt", "sunglasses"];
 
 let state = null;
@@ -78,6 +104,7 @@ const ui = {
   imageOverride: undefined,
   swapSlot: null,
   reviewUndo: [],
+  loadFailed: false,
 };
 
 const SWIPE_PX = 72;
@@ -103,6 +130,23 @@ function toast(message) {
   toast.timer = setTimeout(() => {
     el.hidden = true;
   }, 3200);
+}
+
+function syncError(error, fallback) {
+  const message = String(error?.message || "");
+  if (/cancelled/i.test(message)) return "Sync cancelled.";
+  if (/token rejected/i.test(message)) return "GitHub didn't accept that token. Connect sync again with a new one.";
+  if (/another device|changed again/i.test(message)) return "Your closet changed on another device. Try again.";
+  if (/fetch|network|load failed/i.test(message)) return "Couldn't reach GitHub. Check your connection and try again.";
+  return fallback;
+}
+
+function paintSyncStatus() {
+  const pill = document.getElementById("sync-status");
+  if (!pill) return;
+  const linked = githubLinked();
+  pill.textContent = linked ? "Sync on" : "Sync off";
+  pill.classList.toggle("ui-pill--success", linked);
 }
 
 function githubLinked() {
@@ -185,10 +229,11 @@ function prettyDate(iso) {
 }
 
 function weatherSourceLabel() {
-  if (ui.weather.source === "loading") return "Checking Guimarães…";
+  const city = state?.profile?.city || "Guimarães";
+  if (ui.weather.source === "loading") return `Checking ${city}…`;
   if (ui.weather.source === "manual") return "Manual weather";
   if (ui.weather.source === "offline") return "Offline — set the weather yourself";
-  return "Live · Guimarães";
+  return `Live · ${city}`;
 }
 
 function placeholderInner(item) {
@@ -203,7 +248,7 @@ function frameHtml(item, alt) {
   const src = imageSrc(item?.image);
   if (!item) return `<div class="frame"><div class="ph"><span class="ph-label">Missing</span></div></div>`;
   if (!src) return `<div class="frame"><div class="ph">${placeholderInner(item)}</div></div>`;
-  return `<div class="frame"><img src="${esc(src)}" alt="${esc(alt || item.name)}" data-ph="1" draggable="false"><div class="ph" hidden>${placeholderInner(item)}</div></div>`;
+  return `<div class="frame"><img src="${esc(src)}" alt="${esc(alt || item.name)}" data-ph="1" draggable="false" loading="lazy" decoding="async"><div class="ph" hidden>${placeholderInner(item)}</div></div>`;
 }
 
 function carePills(item) {
@@ -220,12 +265,12 @@ function carePills(item) {
 function tagsHtml(item) {
   const hex = colorHex(item.colors?.primary);
   const pills = [
-    `<span class="pill"><span class="dot" style="background:${hex}"></span>${esc(labelize(item.colors?.primary))}</span>`,
-    `<span class="pill">${esc(labelize(item.formality))}</span>`,
+    `<span class="ui-pill"><span class="dot" style="background:${hex}"></span>${esc(labelize(item.colors?.primary))}</span>`,
+    `<span class="ui-pill">${esc(labelize(item.formality))}</span>`,
   ];
-  if (item.fit) pills.push(`<span class="pill">${esc(labelize(item.fit))}</span>`);
-  for (const care of carePills(item).slice(0, 2)) pills.push(`<span class="pill">${esc(care)}</span>`);
-  if (item.status && item.status !== "owned") pills.push(`<span class="pill status-${esc(item.status)}">${esc(labelize(item.status))}</span>`);
+  if (item.fit) pills.push(`<span class="ui-pill">${esc(labelize(item.fit))}</span>`);
+  for (const care of carePills(item).slice(0, 2)) pills.push(`<span class="ui-pill">${esc(care)}</span>`);
+  if (item.status && item.status !== "owned") pills.push(`<span class="${statusPill(item.status)}">${esc(labelize(item.status))}</span>`);
   return `<div class="tags">${pills.join("")}</div>`;
 }
 
@@ -233,7 +278,7 @@ function tileHtml(item, slot, label) {
   if (!item) return "";
   return `<button type="button" class="tile" data-action="swap" data-slot="${esc(slot)}">
     ${frameHtml(item)}
-    <p class="slot-label">${esc(label)}</p>
+    <p class="ui-eyebrow">${esc(label)}</p>
     <p class="piece-name">${esc(item.name)}</p>
     <p class="piece-sub">${esc(labelize(item.subCategory || item.category))}</p>
     ${tagsHtml(item)}
@@ -261,40 +306,43 @@ function safeHref(url) {
 function lookHtml() {
   const look = activeLook();
   if (!look) {
-    return `<div class="empty"><h2>Nothing fits this brief</h2><p class="muted">No owned pieces match this occasion and temperature. Try Everyday, or move the temperature a little.</p></div>`;
+    if (ui.loadFailed && !state.items.length) {
+      return stateHtml("Couldn't load your wardrobe", "Check your connection and try again.", { kind: "error", glyph: "alert", actions: `<button type="button" class="ui-btn" data-action="retry">Try again</button>` });
+    }
+    return stateHtml("Nothing fits this brief", "No owned pieces match this occasion and temperature. Try Everyday, or move the temperature a little.");
   }
   const saved = look.saved;
   const unowned = (look.itemIds || []).map(itemById).filter((item) => item && item.status !== "owned");
-  const ranks = ui.savedId ? "" : `<div class="ranks" role="tablist" aria-label="Suggested looks">${ui.suggestions.map((outfit, index) => `<button type="button" class="rank" role="tab" data-action="rank" data-index="${index}" aria-selected="${index === ui.index ? "true" : "false"}">${index + 1}</button>`).join("")}</div>`;
+  const ranks = ui.savedId ? "" : `<div class="ui-tabs ranks" role="tablist" aria-label="Suggested looks">${ui.suggestions.map((outfit, index) => `<button type="button" class="ui-tab" role="tab" data-action="rank" data-index="${index}" aria-label="Look ${index + 1}" aria-selected="${index === ui.index ? "true" : "false"}">${index + 1}</button>`).join("")}</div>`;
   const banner = saved
-    ? `<p class="banner"><strong>${esc(saved.name)}</strong>${unowned.length ? " · includes pieces that are not owned yet." : ""} <button type="button" class="text-btn" data-action="clear-saved">Back to suggestions</button></p>`
+    ? `<div class="ui-banner"><span><strong>${esc(saved.name)}</strong>${unowned.length ? " · includes pieces that are not owned yet." : ""}</span><button type="button" class="ui-btn ui-btn-ghost" data-action="clear-saved">Back to suggestions</button></div>`
     : "";
-  return `${banner}${ranks}<p class="hint">Tap a piece to swap it.</p><div class="board" id="look-board">${lookTiles(look)}</div><p class="why">${esc(look.why || "")}</p><div class="actions"><button type="button" class="ui-btn" data-action="log">Log as worn today</button><button type="button" class="ui-btn ui-btn-ghost" data-action="open-save">Save outfit</button><button type="button" class="ui-btn ui-btn-ghost" data-action="open-saved">Saved outfits</button></div>`;
+  return `${banner}${ranks}<p class="hint ui-muted">Tap a piece to swap it.</p><div class="board" id="look-board">${lookTiles(look)}</div><p class="why">${esc(look.why || "")}</p><div class="actions"><button type="button" class="ui-btn" data-action="log">Log as worn today</button><button type="button" class="ui-btn ui-btn-ghost" data-action="open-save">Save outfit</button><button type="button" class="ui-btn ui-btn-ghost" data-action="open-saved">Saved outfits</button></div>`;
 }
 
 function todayHtml() {
   const temp = Math.round(Number(ui.weather.tempC));
-  return `<section class="view" id="view-today">
-    <section class="ui-card weather">
+  return `<section class="ui-main ui-main--wide ui-stack" id="view-today">
+    <section class="ui-card ui-stack weather">
       <div class="weather-top">
         <div>
-          <p class="eyebrow">Today</p>
+          <p class="ui-eyebrow">Today</p>
           <p class="temp-readout" id="temp-readout">${temp}°C</p>
-          <p class="weather-source" id="weather-source">${esc(weatherSourceLabel())}</p>
+          <p class="weather-source ui-muted" id="weather-source">${esc(weatherSourceLabel())}</p>
         </div>
       </div>
       <div class="weather-controls">
-        <button type="button" class="stepper" data-action="temp-step" data-delta="-1" aria-label="Cooler">−</button>
+        <button type="button" class="ui-btn ui-btn-ghost stepper" data-action="temp-step" data-delta="-1" aria-label="Cooler">${icon("minus")}</button>
         <input class="temp-slider" id="temp" type="range" min="-5" max="38" step="1" value="${temp}" aria-label="Temperature" />
-        <button type="button" class="stepper" data-action="temp-step" data-delta="1" aria-label="Warmer">+</button>
+        <button type="button" class="ui-btn ui-btn-ghost stepper" data-action="temp-step" data-delta="1" aria-label="Warmer">${icon("plus")}</button>
       </div>
-      <div class="weather-row">
-        <button type="button" class="rain-toggle" id="rain-toggle" data-action="rain" aria-pressed="${ui.weather.rain ? "true" : "false"}">${ui.weather.rain ? "Rain" : "Dry"}</button>
-        <button type="button" class="text-btn" data-action="use-live">Use live weather</button>
+      <div class="ui-row">
+        <button type="button" class="ui-chip" id="rain-toggle" data-action="rain" aria-pressed="${ui.weather.rain ? "true" : "false"}">${ui.weather.rain ? "Rain" : "Dry"}</button>
+        <button type="button" class="ui-btn ui-btn-quiet" data-action="use-live">Use live weather</button>
       </div>
     </section>
-    <div class="chips" role="group" aria-label="Occasion">${OCCASIONS.map((occasion) => `<button type="button" class="chip" data-action="occasion" data-occasion="${esc(occasion)}" aria-pressed="${ui.occasion === occasion ? "true" : "false"}">${esc(labelize(occasion))}</button>`).join("")}</div>
-    <div id="look-root">${lookHtml()}</div>
+    <div class="chips" role="group" aria-label="Occasion">${OCCASIONS.map((occasion) => `<button type="button" class="ui-chip" data-action="occasion" data-occasion="${esc(occasion)}" aria-pressed="${ui.occasion === occasion ? "true" : "false"}">${esc(labelize(occasion))}</button>`).join("")}</div>
+    <div id="look-root" class="ui-stack">${lookHtml()}</div>
   </section>`;
 }
 
@@ -315,7 +363,7 @@ function filteredItems() {
 
 function chipRow(label, key, options) {
   const current = ui.filters[key];
-  return `<div class="chips" role="group" aria-label="${esc(label)}">${options.map(([value, text]) => `<button type="button" class="chip" data-action="filter" data-key="${esc(key)}" data-value="${esc(value)}" aria-pressed="${current === value ? "true" : "false"}">${esc(text)}</button>`).join("")}</div>`;
+  return `<div class="chips" role="group" aria-label="${esc(label)}">${options.map(([value, text]) => `<button type="button" class="ui-chip" data-action="filter" data-key="${esc(key)}" data-value="${esc(value)}" aria-pressed="${current === value ? "true" : "false"}">${esc(text)}</button>`).join("")}</div>`;
 }
 
 function pendingReviewCount() {
@@ -326,26 +374,30 @@ function reviewEntryHtml() {
   const count = pendingReviewCount();
   if (!count && ui.filters.status !== "wishlist") return "";
   const label = count === 1 ? "Review 1 suggestion" : `Review ${count} suggestions`;
-  return `<a class="review-entry" href="#review" data-action="open-review">${esc(label)}</a>`;
+  return `<a class="ui-btn ui-btn-ghost ui-btn--block" href="#review" data-action="open-review">${esc(label)}</a>`;
 }
 
 function closetHtml() {
   const items = filteredItems();
   const counts = STATUSES.map((status) => [status, state.items.filter((item) => item.status === status).length]);
-  return `<section class="view" id="view-closet">
+  return `<section class="ui-main ui-main--wide ui-stack" id="view-closet">
     ${reviewEntryHtml()}
     <div class="toolbar">
-      <input class="search" id="search" type="search" placeholder="Search name, brand, color" value="${esc(ui.filters.q)}" aria-label="Search wardrobe" />
+      <input class="ui-input search" id="search" type="search" placeholder="Search name, brand, color" value="${esc(ui.filters.q)}" aria-label="Search wardrobe" />
       <button type="button" class="ui-btn" data-action="open-new">Add</button>
     </div>
     ${chipRow("Status", "status", [["all", "All"], ...counts.map(([status, count]) => [status, `${labelize(status)} ${count}`])])}
     ${chipRow("Category", "category", [["all", "All"], ...CATEGORIES.map((category) => [category, labelize(category)])])}
-    <div class="weather-row">
-      <button type="button" class="text-btn" data-action="open-filters">Formality, color, occasion</button>
-      <p class="muted" id="result-count" style="margin:0">${items.length} pieces</p>
+    <div class="ui-row">
+      <button type="button" class="ui-btn ui-btn-ghost" data-action="open-filters">Formality, color, occasion</button>
+      <p class="ui-muted" id="result-count" role="status">${items.length} pieces</p>
     </div>
-    <div class="grid" id="grid-root">${items.map(cardHtml).join("") || `<p class="empty muted">No pieces match these filters.</p>`}</div>
+    <div class="grid" id="grid-root">${gridHtml(items)}</div>
   </section>`;
+}
+
+function gridHtml(items) {
+  return items.map(cardHtml).join("") || stateHtml("No pieces found", "No pieces match these filters. Try another search or filter.");
 }
 
 function cardHtml(item) {
@@ -353,9 +405,9 @@ function cardHtml(item) {
     ${frameHtml(item)}
     <p class="piece-name">${esc(item.name)}</p>
     <div class="tags">
-      <span class="pill"><span class="dot" style="background:${colorHex(item.colors?.primary)}"></span>${esc(labelize(item.colors?.primary))}</span>
-      <span class="pill">${esc(labelize(item.formality))}</span>
-      <span class="pill status-${esc(item.status)}">${esc(labelize(item.status))}</span>
+      <span class="ui-pill"><span class="dot" style="background:${colorHex(item.colors?.primary)}"></span>${esc(labelize(item.colors?.primary))}</span>
+      <span class="ui-pill">${esc(labelize(item.formality))}</span>
+      <span class="${statusPill(item.status)}">${esc(labelize(item.status))}</span>
     </div>
   </button>`;
 }
@@ -366,26 +418,26 @@ function historyHtml() {
     return a.entry.date < b.entry.date ? 1 : -1;
   });
   if (!entries.length) {
-    return `<section class="view" id="view-history"><div class="empty"><h2>No wears yet</h2><p class="muted">Log today's look and it will show up here, newest first.</p></div></section>`;
+    return `<section class="ui-main ui-main--wide ui-stack" id="view-history">${stateHtml("No wears yet", "Log today's look and it will show up here, newest first.", { actions: `<button type="button" class="ui-btn" data-action="view" data-view="today">Go to Today</button>` })}</section>`;
   }
-  return `<section class="view" id="view-history"><div class="history-list">${entries.map(({ entry }) => historyCard(entry)).join("")}</div></section>`;
+  return `<section class="ui-main ui-main--wide ui-stack" id="view-history"><div class="ui-stack">${entries.map(({ entry }) => historyCard(entry)).join("")}</div></section>`;
 }
 
 function historyCard(entry) {
   const pieces = (entry.itemIds || []).map((id) => itemById(id)).filter(Boolean);
-  const stars = [1, 2, 3, 4, 5].map((star) => `<button type="button" class="star" data-action="rate" data-id="${esc(entry.id)}" data-star="${star}" aria-pressed="${entry.rating >= star ? "true" : "false"}" aria-label="${star} star${star === 1 ? "" : "s"}">★</button>`).join("");
+  const stars = [1, 2, 3, 4, 5].map((star) => `<button type="button" class="ui-icon-btn star" data-action="rate" data-id="${esc(entry.id)}" data-star="${star}" aria-pressed="${entry.rating >= star ? "true" : "false"}" aria-label="${star} star${star === 1 ? "" : "s"}">${icon("star")}</button>`).join("");
   const chips = (entry.itemIds || []).map((id) => {
     const piece = itemById(id);
     const name = piece?.name || id;
     const dot = piece ? `<span class="dot" style="background:${colorHex(piece.colors?.primary)}"></span>` : "";
-    return `<button type="button" class="mini-chip" data-action="open-detail" data-id="${esc(id)}">${dot}${esc(name)}</button>`;
+    return `<button type="button" class="ui-chip mini-chip" data-action="open-detail" data-id="${esc(id)}">${dot}${esc(name)}</button>`;
   }).join("");
   return `<article class="ui-card history-card">
-    <p class="eyebrow">${esc(prettyDate(entry.date))}</p>
+    <p class="ui-eyebrow">${esc(prettyDate(entry.date))}</p>
     <h2>${esc(labelize(entry.occasion || "everyday"))}</h2>
-    <p class="muted">${entry.tempC == null ? "Weather not recorded" : `${esc(entry.tempC)}°C · ${entry.rain ? "rain" : "dry"}`}${entry.notes ? ` · ${esc(entry.notes)}` : ""}</p>
-    <div class="piece-chips">${chips}</div>
-    ${pieces.length ? `<div class="grid" style="margin-top:0.7rem">${pieces.slice(0, 4).map((piece) => `<div>${frameHtml(piece)}</div>`).join("")}</div>` : ""}
+    <p class="ui-muted">${entry.tempC == null ? "Weather not recorded" : `${esc(entry.tempC)}°C · ${entry.rain ? "rain" : "dry"}`}${entry.notes ? ` · ${esc(entry.notes)}` : ""}</p>
+    <div class="ui-row">${chips}</div>
+    ${pieces.length ? `<div class="grid grid--thumbs">${pieces.slice(0, 4).map((piece) => `<div>${frameHtml(piece)}</div>`).join("")}</div>` : ""}
     <div class="stars" role="group" aria-label="Rating">${stars}</div>
   </article>`;
 }
@@ -399,13 +451,13 @@ function formatPrice(value) {
 function reviewCardHtml(item, remaining) {
   const fields = reviewCardFields(item);
   const facts = [];
-  if (fields.brand) facts.push(`<span class="pill">${esc(fields.brand)}</span>`);
-  if (fields.size) facts.push(`<span class="pill">Size ${esc(fields.size)}</span>`);
-  if (fields.priceEur != null) facts.push(`<span class="pill">${esc(formatPrice(fields.priceEur))}</span>`);
+  if (fields.brand) facts.push(`<span class="ui-pill">${esc(fields.brand)}</span>`);
+  if (fields.size) facts.push(`<span class="ui-pill">Size ${esc(fields.size)}</span>`);
+  if (fields.priceEur != null) facts.push(`<span class="ui-pill">${esc(formatPrice(fields.priceEur))}</span>`);
   return `<article class="review-card ui-card" data-id="${esc(item.id)}" tabindex="0">
     <span class="swipe-stamp swipe-stamp--keep" aria-hidden="true">Keep</span>
     <span class="swipe-stamp swipe-stamp--drop" aria-hidden="true">Drop</span>
-    <p class="review-count">${remaining} left</p>
+    <p class="ui-eyebrow review-count">${remaining} left</p>
     ${frameHtml(item, fields.name)}
     <h2 class="review-name">${esc(fields.name)}</h2>
     ${facts.length ? `<div class="tags">${facts.join("")}</div>` : ""}
@@ -419,27 +471,27 @@ function reviewHtml() {
   const undoDisabled = ui.reviewUndo.length ? "" : " disabled";
   const body = deck.length
     ? `${reviewCardHtml(deck[0], deck.length)}
-      <p class="gesture-hint">Swipe right to keep · left to drop</p>`
-    : `<div class="empty review-empty"><h2>You're all caught up</h2><p class="muted">No wishlist suggestions are waiting. New suggestions will show up here.</p></div>`;
-  return `<section class="view view-review" id="view-review">
+      <p class="gesture-hint ui-muted">Swipe right to keep · left to drop</p>`
+    : stateHtml("You're all caught up", "No wishlist suggestions are waiting. New suggestions will show up here.", { glyph: "check" });
+  return `<section class="ui-main view-review" id="view-review">
     <div class="review-head">
       <div>
-        <p class="eyebrow">Wishlist</p>
+        <p class="ui-eyebrow">Wishlist</p>
         <h2>Review suggestions</h2>
       </div>
-      <a class="text-btn review-back" href="#closet" data-action="close-review">Wishlist</a>
+      <a class="ui-btn ui-btn-ghost" href="#closet" data-action="close-review">Wishlist</a>
     </div>
     <div class="review-deck" id="review-deck">${body}</div>
     <div class="review-actions">
-      <button type="button" class="ui-btn ui-btn-ghost review-reject" data-action="review-reject"${deck.length ? "" : " disabled"}>Reject</button>
-      <button type="button" class="ui-btn ui-btn-ghost review-undo" data-action="review-undo"${undoDisabled}>Undo</button>
-      <button type="button" class="ui-btn review-accept" data-action="review-accept"${deck.length ? "" : " disabled"}>Accept</button>
+      <button type="button" class="ui-btn ui-btn-danger" data-action="review-reject"${deck.length ? "" : " disabled"}>Reject</button>
+      <button type="button" class="ui-btn ui-btn-ghost" data-action="review-undo"${undoDisabled}>Undo</button>
+      <button type="button" class="ui-btn" data-action="review-accept"${deck.length ? "" : " disabled"}>Accept</button>
     </div>
   </section>`;
 }
 
 function viewHtml() {
-  if (!state) return `<section class="view"><p>Loading wardrobe…</p></section>`;
+  if (!state) return `<section class="ui-main ui-main--wide ui-stack"><div class="ui-state ui-state--loading" role="status"><p class="ui-state__text">Loading wardrobe…</p></div></section>`;
   if (ui.view === "review") return reviewHtml();
   if (ui.view === "closet") return closetHtml();
   if (ui.view === "history") return historyHtml();
@@ -447,7 +499,7 @@ function viewHtml() {
 }
 
 function sheetWrap(title, body) {
-  return `<div class="sheet-back" data-action="sheet-back"><section class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="sheet-handle"></div><div class="sheet-head"><h2>${esc(title)}</h2><button type="button" class="icon-btn" data-action="close" aria-label="Close">×</button></div>${body}</section></div>`;
+  return `<div class="sheet-back" data-action="sheet-back"><section class="ui-dialog sheet" tabindex="-1" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="sheet-head"><h2>${esc(title)}</h2><button type="button" class="ui-icon-btn" data-action="close" aria-label="Close">${icon("close")}</button></div>${body}</section></div>`;
 }
 
 function detailHtml(item) {
@@ -469,22 +521,22 @@ function detailHtml(item) {
   return sheetWrap(item.name, `
     <div class="detail-hero">${frameHtml(item)}</div>
     <div class="tags">
-      <span class="pill status-${esc(item.status)}">${esc(labelize(item.status))}</span>
-      <span class="pill">${esc(labelize(item.category))}${item.subCategory ? ` · ${esc(labelize(item.subCategory))}` : ""}</span>
-      <span class="pill">${esc(labelize(item.formality))}</span>
-      ${item.fit ? `<span class="pill">${esc(labelize(item.fit))}</span>` : ""}
-      <span class="pill"><span class="dot" style="background:${colorHex(item.colors?.primary)}"></span>${esc(labelize(item.colors?.primary))} · ${esc(labelize(item.colors?.tone))} · ${esc(labelize(item.colors?.pattern))}</span>
+      <span class="${statusPill(item.status)}">${esc(labelize(item.status))}</span>
+      <span class="ui-pill">${esc(labelize(item.category))}${item.subCategory ? ` · ${esc(labelize(item.subCategory))}` : ""}</span>
+      <span class="ui-pill">${esc(labelize(item.formality))}</span>
+      ${item.fit ? `<span class="ui-pill">${esc(labelize(item.fit))}</span>` : ""}
+      <span class="ui-pill"><span class="dot" style="background:${colorHex(item.colors?.primary)}"></span>${esc(labelize(item.colors?.primary))} · ${esc(labelize(item.colors?.tone))} · ${esc(labelize(item.colors?.pattern))}</span>
     </div>
-    <div class="care-label"><strong>Care label</strong>${lines.map((line) => `<p>${esc(line)}</p>`).join("")}</div>
-    <div class="block"><h3>Weather</h3><p class="muted">${esc(range)} · ${weather.rainOk ? "Rain ok" : "Avoid rain"} · ${weather.windOk ? "Wind ok" : "Avoid wind"}</p><div class="tags">${(weather.seasons || []).map((season) => `<span class="pill">${esc(labelize(season))}</span>`).join("")}</div></div>
-    <div class="block"><h3>Occasions</h3><div class="tags">${(item.occasions || []).map((occasion) => `<span class="pill">${esc(labelize(occasion))}</span>`).join("") || "<span class='muted'>None</span>"}</div></div>
-    <div class="block"><h3>Pairing</h3><p>${esc(pairing.notes || "No styling note yet.")}</p><p class="muted">Works with ${esc((pairing.pairsWellWith || []).join(", ") || "—")}</p><p class="muted">Avoid ${esc((pairing.avoidWith || []).join(", ") || "—")}</p></div>
-    <div class="block"><h3>Wear</h3><p>${meta.wearCount || 0} wears · last ${meta.lastWornAt ? esc(prettyDate(meta.lastWornAt)) : "not worn yet"}${meta.favorite ? " · favorite" : ""}</p>${meta.priceEur != null ? `<p>${esc(meta.priceEur)} EUR</p>` : ""}${safeHref(meta.productUrl) ? `<p><a class="link" href="${esc(safeHref(meta.productUrl))}" target="_blank" rel="noopener noreferrer">Product page</a></p>` : ""}</div>
-    <div class="stack">
+    <div class="ui-card ui-card--inset care-label"><strong class="ui-eyebrow">Care label</strong>${lines.map((line) => `<p>${esc(line)}</p>`).join("")}</div>
+    <div class="block"><h3 class="ui-eyebrow">Weather</h3><p class="ui-muted">${esc(range)} · ${weather.rainOk ? "Rain ok" : "Avoid rain"} · ${weather.windOk ? "Wind ok" : "Avoid wind"}</p><div class="tags">${(weather.seasons || []).map((season) => `<span class="ui-pill">${esc(labelize(season))}</span>`).join("")}</div></div>
+    <div class="block"><h3 class="ui-eyebrow">Occasions</h3><div class="tags">${(item.occasions || []).map((occasion) => `<span class="ui-pill">${esc(labelize(occasion))}</span>`).join("") || "<span class='ui-muted'>None</span>"}</div></div>
+    <div class="block"><h3 class="ui-eyebrow">Pairing</h3><p>${esc(pairing.notes || "No styling note yet.")}</p><p class="ui-muted">Works with ${esc((pairing.pairsWellWith || []).join(", ") || "—")}</p><p class="ui-muted">Avoid ${esc((pairing.avoidWith || []).join(", ") || "—")}</p></div>
+    <div class="block"><h3 class="ui-eyebrow">Wear</h3><p>${meta.wearCount || 0} wears · last ${meta.lastWornAt ? esc(prettyDate(meta.lastWornAt)) : "not worn yet"}${meta.favorite ? " · favorite" : ""}</p>${meta.priceEur != null ? `<p>${esc(meta.priceEur)} EUR</p>` : ""}${safeHref(meta.productUrl) ? `<p><a class="link" href="${esc(safeHref(meta.productUrl))}" target="_blank" rel="noopener noreferrer">Product page</a></p>` : ""}</div>
+    <div class="ui-stack">
       <button type="button" class="ui-btn ui-btn-ghost" data-action="favorite" data-id="${esc(item.id)}">${meta.favorite ? "Unfavorite" : "Favorite"}</button>
       ${item.status !== "owned" ? `<button type="button" class="ui-btn" data-action="mark-owned" data-id="${esc(item.id)}">Mark as owned</button>` : ""}
       <button type="button" class="ui-btn" data-action="open-edit" data-id="${esc(item.id)}">Edit piece</button>
-      ${item.status !== "archived" ? `<button type="button" class="ui-btn danger" data-action="archive" data-id="${esc(item.id)}">Archive</button>` : ""}
+      ${item.status !== "archived" ? `<button type="button" class="ui-btn ui-btn-danger" data-action="archive" data-id="${esc(item.id)}">Archive</button>` : ""}
     </div>`);
 }
 
@@ -505,35 +557,35 @@ function editHtml() {
   const preview = ui.imageOverride === null ? null : (ui.imageOverride || item.image);
   const previewItem = preview ? { ...item, image: preview } : null;
   return sheetWrap(creating ? "Add piece" : "Edit piece", `
-    <form id="piece-form" class="stack">
+    <form id="piece-form" class="ui-stack">
       <div class="form-grid two">
-        <label class="field">Name<input name="name" required value="${esc(item.name)}" /></label>
-        <label class="field">Status<select name="status">${optionList(STATUSES, item.status)}</select></label>
-        <label class="field">Category<select name="category">${optionList(CATEGORIES, item.category)}</select></label>
-        <label class="field">Subcategory<input name="subCategory" list="subcats" value="${esc(item.subCategory || "")}" /></label>
-        <label class="field">Layer<select name="layer"><option value="">None</option>${optionList(LAYERS, item.layer || "")}</select></label>
-        <label class="field">Formality<select name="formality">${optionList(FORMALITIES, item.formality)}</select></label>
-        <label class="field">Fit<select name="fit"><option value="">None</option>${optionList(FITS, item.fit || "")}</select></label>
-        <label class="field">Primary color<select name="primary">${optionList(COLORS, item.colors?.primary || "black")}</select></label>
-        <label class="field">Tone<select name="tone">${optionList(TONES, item.colors?.tone || "neutral")}</select></label>
-        <label class="field">Pattern<select name="pattern">${optionList(PATTERNS, item.colors?.pattern || "solid")}</select></label>
+        <label class="ui-field ui-label">Name<input class="ui-input" name="name" required value="${esc(item.name)}" /></label>
+        <label class="ui-field ui-label">Status<select class="ui-input" name="status">${optionList(STATUSES, item.status)}</select></label>
+        <label class="ui-field ui-label">Category<select class="ui-input" name="category">${optionList(CATEGORIES, item.category)}</select></label>
+        <label class="ui-field ui-label">Subcategory<input class="ui-input" name="subCategory" list="subcats" value="${esc(item.subCategory || "")}" /></label>
+        <label class="ui-field ui-label">Layer<select class="ui-input" name="layer"><option value="">None</option>${optionList(LAYERS, item.layer || "")}</select></label>
+        <label class="ui-field ui-label">Formality<select class="ui-input" name="formality">${optionList(FORMALITIES, item.formality)}</select></label>
+        <label class="ui-field ui-label">Fit<select class="ui-input" name="fit"><option value="">None</option>${optionList(FITS, item.fit || "")}</select></label>
+        <label class="ui-field ui-label">Primary color<select class="ui-input" name="primary">${optionList(COLORS, item.colors?.primary || "black")}</select></label>
+        <label class="ui-field ui-label">Tone<select class="ui-input" name="tone">${optionList(TONES, item.colors?.tone || "neutral")}</select></label>
+        <label class="ui-field ui-label">Pattern<select class="ui-input" name="pattern">${optionList(PATTERNS, item.colors?.pattern || "solid")}</select></label>
       </div>
-      <label class="field">Secondary colors<input name="secondary" value="${esc((item.colors?.secondary || []).join(", "))}" placeholder="white, navy" /></label>
+      <label class="ui-field ui-label">Secondary colors<input class="ui-input" name="secondary" value="${esc((item.colors?.secondary || []).join(", "))}" placeholder="white, navy" /></label>
       <datalist id="subcats">${SUBCATEGORIES.map((value) => `<option value="${esc(value)}"></option>`).join("")}</datalist>
-      <div class="block"><h3>Care label</h3><div class="form-grid two">
-        <label class="field">Brand<input name="brand" value="${esc(item.care?.brand || "")}" /></label>
-        <label class="field">Size<input name="size" value="${esc(item.care?.size || "")}" /></label>
-        <label class="field">Fabric<input name="fabric" value="${esc(item.care?.fabric || "")}" /></label>
-        <label class="field">Wash °C<input name="washTempC" inputmode="numeric" value="${item.care?.washTempC ?? ""}" /></label>
-        <label class="field">Wash method<select name="washMethod"><option value="">Unknown</option>${optionList(WASH_METHODS, item.care?.washMethod || "")}</select></label>
-        <label class="field">Tumble dry<select name="tumbleDry"><option value="">Unknown</option><option value="yes"${item.care?.tumbleDry === true ? " selected" : ""}>Yes</option><option value="no"${item.care?.tumbleDry === false ? " selected" : ""}>No</option></select></label>
-        <label class="field">Iron<select name="iron"><option value="">Unknown</option>${optionList(IRONS, item.care?.iron || "")}</select></label>
-      </div><label class="field">Care notes<textarea name="careNotes">${esc(item.care?.notes || "")}</textarea></label></div>
-      <div class="block"><h3>Weather</h3>
-        <label class="field">Seasons${checks("season", SEASONS, item.weather?.seasons)}</label>
+      <div class="block"><h3 class="ui-eyebrow">Care label</h3><div class="form-grid two">
+        <label class="ui-field ui-label">Brand<input class="ui-input" name="brand" value="${esc(item.care?.brand || "")}" /></label>
+        <label class="ui-field ui-label">Size<input class="ui-input" name="size" value="${esc(item.care?.size || "")}" /></label>
+        <label class="ui-field ui-label">Fabric<input class="ui-input" name="fabric" value="${esc(item.care?.fabric || "")}" /></label>
+        <label class="ui-field ui-label">Wash °C<input class="ui-input" name="washTempC" inputmode="numeric" value="${item.care?.washTempC ?? ""}" /></label>
+        <label class="ui-field ui-label">Wash method<select class="ui-input" name="washMethod"><option value="">Unknown</option>${optionList(WASH_METHODS, item.care?.washMethod || "")}</select></label>
+        <label class="ui-field ui-label">Tumble dry<select class="ui-input" name="tumbleDry"><option value="">Unknown</option><option value="yes"${item.care?.tumbleDry === true ? " selected" : ""}>Yes</option><option value="no"${item.care?.tumbleDry === false ? " selected" : ""}>No</option></select></label>
+        <label class="ui-field ui-label">Iron<select class="ui-input" name="iron"><option value="">Unknown</option>${optionList(IRONS, item.care?.iron || "")}</select></label>
+      </div><label class="ui-field ui-label">Care notes<textarea class="ui-input" name="careNotes">${esc(item.care?.notes || "")}</textarea></label></div>
+      <div class="block"><h3 class="ui-eyebrow">Weather</h3>
+        <div class="ui-field" role="group" aria-labelledby="seasons-label"><span class="ui-label" id="seasons-label">Seasons</span>${checks("season", SEASONS, item.weather?.seasons)}</div>
         <div class="form-grid two">
-          <label class="field">Min °C<input name="tempMinC" inputmode="numeric" value="${item.weather?.tempMinC ?? ""}" /></label>
-          <label class="field">Max °C<input name="tempMaxC" inputmode="numeric" value="${item.weather?.tempMaxC ?? ""}" /></label>
+          <label class="ui-field ui-label">Min °C<input class="ui-input" name="tempMinC" inputmode="numeric" value="${item.weather?.tempMinC ?? ""}" /></label>
+          <label class="ui-field ui-label">Max °C<input class="ui-input" name="tempMaxC" inputmode="numeric" value="${item.weather?.tempMaxC ?? ""}" /></label>
         </div>
         <div class="check-grid">
           <label><input type="checkbox" name="rainOk"${item.weather?.rainOk ? " checked" : ""} /> Rain ok</label>
@@ -541,23 +593,23 @@ function editHtml() {
           <label><input type="checkbox" name="favorite"${item.meta?.favorite ? " checked" : ""} /> Favorite</label>
         </div>
       </div>
-      <div class="block"><h3>Occasions</h3>${checks("occasion", OCCASIONS, item.occasions)}</div>
-      <div class="block"><h3>Pairing</h3>
-        <label class="field">Pairs well with<input name="pairsWellWith" value="${esc((item.pairing?.pairsWellWith || []).join(", "))}" placeholder="ids, colors, or subcategories" /></label>
-        <label class="field">Avoid with<input name="avoidWith" value="${esc((item.pairing?.avoidWith || []).join(", "))}" /></label>
-        <label class="field">Styling notes<textarea name="pairingNotes">${esc(item.pairing?.notes || "")}</textarea></label>
+      <div class="block"><h3 class="ui-eyebrow">Occasions</h3>${checks("occasion", OCCASIONS, item.occasions)}</div>
+      <div class="block"><h3 class="ui-eyebrow">Pairing</h3>
+        <label class="ui-field ui-label">Pairs well with<input class="ui-input" name="pairsWellWith" value="${esc((item.pairing?.pairsWellWith || []).join(", "))}" placeholder="ids, colors, or subcategories" /></label>
+        <label class="ui-field ui-label">Avoid with<input class="ui-input" name="avoidWith" value="${esc((item.pairing?.avoidWith || []).join(", "))}" /></label>
+        <label class="ui-field ui-label">Styling notes<textarea class="ui-input" name="pairingNotes">${esc(item.pairing?.notes || "")}</textarea></label>
       </div>
-      <div class="block"><h3>Photo</h3>
+      <div class="block"><h3 class="ui-eyebrow">Photo</h3>
         <div id="image-preview" class="preview-frame">${previewItem ? frameHtml(previewItem) : ""}</div>
-        <label class="field">Image path or URL<input name="image" value="${esc(imageValue)}" placeholder="images/${esc(item.id)}.webp" /></label>
-        <label class="field">Upload a thumbnail<input name="file" type="file" accept="image/*" /></label>
-        <button type="button" class="text-btn" data-action="clear-image">Remove image</button>
+        <label class="ui-field ui-label">Image path or URL<input class="ui-input" name="image" value="${esc(imageValue)}" placeholder="images/${esc(item.id)}.webp" /></label>
+        <label class="ui-field ui-label">Upload a thumbnail<input class="ui-input" class="file-input" name="file" type="file" accept="image/*" /></label>
+        <button type="button" class="ui-btn ui-btn-ghost" data-action="clear-image">Remove image</button>
       </div>
       <div class="form-grid two">
-        <label class="field">Price EUR<input name="priceEur" inputmode="decimal" value="${item.meta?.priceEur ?? ""}" /></label>
-        <label class="field">Purchased<input name="purchasedAt" type="date" value="${esc(item.meta?.purchasedAt || "")}" /></label>
+        <label class="ui-field ui-label">Price EUR<input class="ui-input" name="priceEur" inputmode="decimal" value="${item.meta?.priceEur ?? ""}" /></label>
+        <label class="ui-field ui-label">Purchased<input class="ui-input" name="purchasedAt" type="date" value="${esc(item.meta?.purchasedAt || "")}" /></label>
       </div>
-      <label class="field">Product URL<input name="productUrl" value="${esc(item.meta?.productUrl || "")}" /></label>
+      <label class="ui-field ui-label">Product URL<input class="ui-input" name="productUrl" value="${esc(item.meta?.productUrl || "")}" /></label>
       <div class="form-actions"><button type="submit" class="ui-btn">Save piece</button></div>
     </form>`);
 }
@@ -566,50 +618,57 @@ function swapHtml() {
   const look = activeLook();
   const options = look ? compatiblePieces(look, ui.swapSlot, state.items, currentCtx()) : [];
   const body = options.length
-    ? `<div class="stack">${options.map((item) => `<button type="button" class="swap-row" data-action="pick-swap" data-id="${esc(item.id)}">${frameHtml(item)}<span><strong>${esc(item.name)}</strong><br><span class="muted">${esc(labelize(item.formality))} · ${esc(labelize(item.colors?.primary))}</span></span></button>`).join("")}</div>`
-    : `<p class="muted">No other owned piece fits this slot without breaking the outfit rules.</p>`;
+    ? `<div class="ui-stack">${options.map((item) => `<button type="button" class="ui-card ui-card--inset swap-row" data-action="pick-swap" data-id="${esc(item.id)}">${frameHtml(item)}<span><strong>${esc(item.name)}</strong><br><span class="ui-muted">${esc(labelize(item.formality))} · ${esc(labelize(item.colors?.primary))}</span></span></button>`).join("")}</div>`
+    : stateHtml("No swaps available", "No other owned piece fits this slot without breaking the outfit rules.");
   return sheetWrap(`Swap ${labelize(String(ui.swapSlot || "").split(":")[0])}`, body);
 }
 
 function savedHtml() {
-  if (!state.outfits.length) return sheetWrap("Saved outfits", `<p class="muted">Save a look from Today and it will live here.</p>`);
+  if (!state.outfits.length) return sheetWrap("Saved outfits", stateHtml("No saved outfits", "Save a look from Today and it will live here."));
   const cards = state.outfits.slice().reverse().map((outfit) => {
     const pieces = (outfit.itemIds || []).map((id) => itemById(id)).filter(Boolean);
-    return `<article class="ui-card" style="padding:0.8rem">
-      <h3 style="margin:0 0 0.25rem">${esc(outfit.name)}</h3>
-      <p class="muted">${esc((outfit.occasions || []).map(labelize).join(" · "))}</p>
+    return `<article class="ui-card ui-card--inset history-card">
+      <h3>${esc(outfit.name)}</h3>
+      <p class="ui-muted">${esc((outfit.occasions || []).map(labelize).join(" · "))}</p>
       <p>${esc(outfit.notes || "")}</p>
-      <div class="piece-chips">${pieces.map((piece) => `<span class="mini-chip"><span class="dot" style="background:${colorHex(piece.colors?.primary)}"></span>${esc(piece.name)}</span>`).join("")}</div>
-      <div class="actions" style="margin-top:0.7rem">
+      <div class="ui-row">${pieces.map((piece) => `<span class="ui-pill mini-chip"><span class="dot" style="background:${colorHex(piece.colors?.primary)}"></span>${esc(piece.name)}</span>`).join("")}</div>
+      <div class="ui-row">
         <button type="button" class="ui-btn" data-action="show-saved" data-id="${esc(outfit.id)}">Open look</button>
         <button type="button" class="ui-btn ui-btn-ghost" data-action="log-saved" data-id="${esc(outfit.id)}">Log as worn</button>
       </div>
     </article>`;
   }).join("");
-  return sheetWrap("Saved outfits", `<div class="stack">${cards}</div>`);
+  return sheetWrap("Saved outfits", `<div class="ui-stack">${cards}</div>`);
 }
 
 function saveSheetHtml() {
   const look = activeLook();
   const name = `${labelize(ui.occasion)} · ${prettyDate(lisbonToday())}`;
-  return sheetWrap("Save outfit", `<form id="outfit-form" class="stack">
-    <label class="field">Name<input name="name" required value="${esc(name)}" /></label>
-    <label class="field">Notes<textarea name="notes">${esc(look?.saved?.notes || "")}</textarea></label>
+  return sheetWrap("Save outfit", `<form id="outfit-form" class="ui-stack">
+    <label class="ui-field ui-label">Name<input class="ui-input" name="name" required value="${esc(name)}" /></label>
+    <label class="ui-field ui-label">Notes<textarea class="ui-input" name="notes">${esc(look?.saved?.notes || "")}</textarea></label>
     <button type="submit" class="ui-btn">Add to saved outfits</button>
   </form>`);
 }
 
 function filtersHtml() {
   return sheetWrap("More filters", `
-    <div class="block"><h3>Formality</h3>${chipRow("Formality", "formality", [["all", "All"], ...FORMALITIES.map((value) => [value, labelize(value)])])}</div>
-    <div class="block"><h3>Color</h3>${chipRow("Color", "color", [["all", "All"], ...COLORS.map((value) => [value, labelize(value)])])}</div>
-    <div class="block"><h3>Occasion</h3>${chipRow("Occasion", "occasion", [["all", "All"], ...OCCASIONS.map((value) => [value, labelize(value)])])}</div>`);
+    <div class="block"><h3 class="ui-eyebrow">Formality</h3>${chipRow("Formality", "formality", [["all", "All"], ...FORMALITIES.map((value) => [value, labelize(value)])])}</div>
+    <div class="block"><h3 class="ui-eyebrow">Color</h3>${chipRow("Color", "color", [["all", "All"], ...COLORS.map((value) => [value, labelize(value)])])}</div>
+    <div class="block"><h3 class="ui-eyebrow">Occasion</h3>${chipRow("Occasion", "occasion", [["all", "All"], ...OCCASIONS.map((value) => [value, labelize(value)])])}</div>`);
 }
 
 function syncHtml() {
   const linked = githubLinked();
-  return sheetWrap("GitHub sync", `<div class="stack">
-    <p class="muted">${linked ? "This browser already has a progress-sync token. Load and save talk to closet.json." : "No token yet. Load or Save will ask once for a fine-grained token with Contents access to Dong-Xuyong/progress-sync. It stays in this browser."}</p>
+  if (!linked) {
+    return sheetWrap("GitHub sync", stateHtml("Connect sync", "Your closet is saved in this browser only. Connect sync to keep it in step across devices. You'll be asked once for a fine-grained GitHub token with Contents access to Dong-Xuyong/progress-sync.", {
+      kind: "sync",
+      glyph: "link",
+      actions: `<button type="button" class="ui-btn" data-action="gh-load">Connect sync</button><button type="button" class="ui-btn ui-btn-ghost" data-action="gh-save">Save to GitHub</button>`,
+    }));
+  }
+  return sheetWrap("GitHub sync", `<div class="ui-stack">
+    <p class="ui-muted">Sync is on in this browser. Changes save to GitHub automatically.</p>
     <button type="button" class="ui-btn" data-action="gh-load">Load from GitHub</button>
     <button type="button" class="ui-btn ui-btn-ghost" data-action="gh-save">Save to GitHub</button>
   </div>`);
@@ -630,6 +689,14 @@ function sheetHtml() {
   return "";
 }
 
+// Re-rendering replaces the DOM, so remember the focused control and restore it.
+function focusKey(el) {
+  if (!el?.dataset?.action || el.dataset.action === "sheet-back") return null;
+  return [...el.attributes].filter((attr) => attr.name.startsWith("data-")).map((attr) => `[${attr.name}="${CSS.escape(attr.value)}"]`).join("");
+}
+
+let sheetOpener = null;
+
 function render() {
   if (reviewDrag) {
     reviewRenderQueued = true;
@@ -639,20 +706,45 @@ function render() {
   document.body.classList.toggle("sheet-open", !!ui.sheet);
   const app = document.getElementById("app");
   const sheets = document.getElementById("sheet-root");
+  const focused = document.activeElement;
+  const key = focusKey(focused);
+  const openSheet = sheets?.querySelector(".sheet");
+  const previous = openSheet ? { name: openSheet.dataset.sheet, top: openSheet.scrollTop } : null;
+  const chipScroll = [...document.querySelectorAll(".chips")].map((row) => row.scrollLeft);
   if (app) app.innerHTML = viewHtml();
   if (sheets) sheets.innerHTML = sheetHtml();
-  document.querySelectorAll(".tabbar button").forEach((button) => {
+  document.querySelectorAll(".chips").forEach((row, index) => {
+    if (chipScroll[index]) row.scrollLeft = chipScroll[index];
+  });
+  const sheet = sheets?.querySelector(".sheet");
+  if (app) app.inert = !!sheet;
+  const nav = document.getElementById("main-nav");
+  if (nav) nav.inert = !!sheet;
+  if (sheet) {
+    sheet.dataset.sheet = ui.sheet;
+    if (!previous) sheetOpener = key;
+    const same = previous?.name === ui.sheet;
+    if (same) sheet.scrollTop = previous.top;
+    ((same && key && sheet.querySelector(key)) || sheet).focus({ preventScroll: true });
+  } else if (previous) {
+    if (sheetOpener) document.querySelector(sheetOpener)?.focus({ preventScroll: true });
+    sheetOpener = null;
+  } else if (key && !focused.isConnected) {
+    document.querySelector(key)?.focus({ preventScroll: true });
+  }
+  paintSyncStatus();
+  document.querySelectorAll("#main-nav button").forEach((button) => {
     const current = ui.view === "review" ? "closet" : ui.view;
     button.setAttribute("aria-current", button.dataset.view === current ? "page" : "false");
   });
   document.body.classList.toggle("review-open", ui.view === "review");
-  const city = document.getElementById("city-label");
-  if (city && state?.profile?.city) city.textContent = state.profile.city;
 }
 
 function paintLook() {
   const root = document.getElementById("look-root");
+  const key = root?.contains(document.activeElement) ? focusKey(document.activeElement) : null;
   if (root) root.innerHTML = lookHtml();
+  if (key) root.querySelector(key)?.focus({ preventScroll: true });
   const readout = document.getElementById("temp-readout");
   if (readout) readout.textContent = `${Math.round(ui.weather.tempC)}°C`;
   const source = document.getElementById("weather-source");
@@ -669,7 +761,7 @@ function paintLook() {
 function paintGrid() {
   const root = document.getElementById("grid-root");
   const items = filteredItems();
-  if (root) root.innerHTML = items.map(cardHtml).join("") || `<p class="empty muted">No pieces match these filters.</p>`;
+  if (root) root.innerHTML = gridHtml(items);
   const count = document.getElementById("result-count");
   if (count) count.textContent = `${items.length} pieces`;
 }
@@ -717,7 +809,7 @@ function scheduleSync() {
   globalThis.GhSync.save("closet", () => state, applyRemote, { quiet: true }).then((message) => {
     toast(message);
   }).catch((error) => {
-    toast(error.message || "Sync failed");
+    toast(syncError(error, "Couldn't sync your changes. They're still saved in this browser."));
   }).finally(() => {
     syncing = false;
     if (syncQueued) {
@@ -929,6 +1021,12 @@ function undoReview() {
 }
 
 function onClick(event) {
+  if (event.target.closest(".ui-skip-link")) {
+    // Keep the current hash so skipping never leaves the review deck.
+    event.preventDefault();
+    document.getElementById("app")?.focus();
+    return;
+  }
   const button = event.target.closest("[data-action]");
   if (!button) return;
   if (button.dataset.action === "sheet-back" && event.target !== button) return;
@@ -938,6 +1036,10 @@ function onClick(event) {
     ui.sheet = null;
     if (ui.view !== "review") setReviewHash(false);
     render();
+    return;
+  }
+  if (action === "retry") {
+    location.reload();
     return;
   }
   if (action === "open-review") {
@@ -1111,13 +1213,14 @@ function onClick(event) {
       ui.sheet = null;
       render();
       toast(message);
-    }).catch((error) => toast(error.message || "Load failed"));
+    }).catch((error) => { paintSyncStatus(); toast(syncError(error, "Couldn't load your closet from GitHub. Try again in a moment.")); });
     return;
   }
   if (action === "gh-save") {
     globalThis.GhSync.save("closet", () => state, applyRemote).then((message) => {
+      render();
       toast(message);
-    }).catch((error) => toast(error.message || "Save failed"));
+    }).catch((error) => { paintSyncStatus(); toast(syncError(error, "Couldn't save your closet to GitHub. Try again in a moment.")); });
     return;
   }
   if (action === "clear-image") {
@@ -1159,7 +1262,7 @@ async function onChange(event) {
     if (preview && ui.editItem) preview.innerHTML = frameHtml({ ...ui.editItem, image: ui.imageOverride });
     toast("Thumbnail compressed");
   } catch (error) {
-    toast(error.message || "Couldn't read that image");
+    toast(/too large/.test(error?.message || "") ? error.message : "Couldn't read that image. Try a JPEG or PNG.");
   }
 }
 
@@ -1210,7 +1313,8 @@ function startQuietSync() {
   const pending = autoLoadCloset(localStorage, globalThis.GhSync, applyRemote);
   if (!pending || typeof pending.then !== "function") return;
   pending.catch((error) => {
-    toast(error?.message || "Couldn't refresh from GitHub");
+    paintSyncStatus();
+    toast(syncError(error, "Couldn't refresh from GitHub. Showing the copy in this browser."));
   });
 }
 
@@ -1235,7 +1339,7 @@ async function boot() {
     if (seed) persist();
   } else {
     state = normalizeCloset({});
-    toast("Couldn't load the starter wardrobe.");
+    ui.loadFailed = true;
   }
   restoreWeather();
   if (location.hash === "#review") {
@@ -1339,6 +1443,17 @@ function onHashChange() {
   if (ui.view === "review") closeReview();
 }
 
+// Bottom tab bar on phones, inline tabs under the topbar on wider screens.
+const wideNav = window.matchMedia("(min-width: 880px)");
+function placeNav() {
+  const nav = document.getElementById("main-nav");
+  if (!nav) return;
+  nav.classList.toggle("ui-tabs", wideNav.matches);
+  nav.classList.toggle("ui-tabbar", !wideNav.matches);
+}
+placeNav();
+wideNav.addEventListener("change", placeNav);
+
 document.addEventListener("click", onClick);
 document.addEventListener("input", onInput);
 document.addEventListener("change", onChange);
@@ -1349,6 +1464,21 @@ document.addEventListener("pointerup", () => onReviewPointerUp(true));
 document.addEventListener("pointercancel", () => onReviewPointerUp(false));
 window.addEventListener("hashchange", onHashChange);
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Tab" && ui.sheet) {
+    const sheet = document.querySelector(".sheet");
+    const stops = sheet ? [...sheet.querySelectorAll("a[href], button:not(:disabled), input, select, textarea")] : [];
+    const first = stops[0];
+    const last = stops[stops.length - 1];
+    const at = document.activeElement;
+    if (first && event.shiftKey && (at === first || at === sheet || !sheet.contains(at))) {
+      event.preventDefault();
+      last.focus();
+    } else if (first && !event.shiftKey && (at === last || !sheet.contains(at))) {
+      event.preventDefault();
+      first.focus();
+    }
+    return;
+  }
   if (event.key === "Escape" && ui.sheet) {
     ui.sheet = null;
     render();
@@ -1377,4 +1507,5 @@ window.addEventListener("error", (event) => {
   if (fallback) fallback.hidden = false;
 }, true);
 
+render();
 boot();
